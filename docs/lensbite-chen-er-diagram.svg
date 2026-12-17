@@ -1,0 +1,536 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3840" height="2560" viewBox="0 0 3840 2560">
+<rect width="3840" height="2560" fill="#FAFBFD" />
+
+  <defs>
+    <style>
+      .title { font: 700 38px "Inter", "Helvetica Neue", Arial, sans-serif; fill: #0F172A; }
+      .subtitle { font: 500 18px "Inter", "Helvetica Neue", Arial, sans-serif; fill: #475569; }
+      .entity-label { font: 700 17px "Inter", "Helvetica Neue", Arial, sans-serif; fill: #0F172A; text-anchor: middle; dominant-baseline: central; }
+      .rel-label { font: 700 13px "Inter", "Helvetica Neue", Arial, sans-serif; fill: #78350F; text-anchor: middle; dominant-baseline: central; }
+      .attr-label { font: 500 14px "Inter", "Helvetica Neue", Arial, sans-serif; fill: #1E293B; text-anchor: middle; dominant-baseline: central; }
+      .attr-pk { font: 700 14px "Inter", "Helvetica Neue", Arial, sans-serif; fill: #0F172A; text-anchor: middle; dominant-baseline: central; }
+      .card-label { font: 700 16px "Inter", "Helvetica Neue", Arial, sans-serif; fill: #B91C1C; text-anchor: middle; dominant-baseline: central; }
+      .legend-title { font: 700 16px "Inter", "Helvetica Neue", Arial, sans-serif; fill: #0F172A; }
+      .legend-text { font: 500 14px "Inter", "Helvetica Neue", Arial, sans-serif; fill: #334155; dominant-baseline: central; }
+    </style>
+    <filter id="softShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.07"/>
+    </filter>
+  </defs>
+
+<text x="80" y="75" class="title">LensBite — Entity-Relationship (ER) Diagram (Chen Notation)</text>
+<text x="80" y="108" class="subtitle">16 Normalized SQLite Entities • Primary Keys Underlined • Double Borders Indicate Weak/Dependent Entities &amp; Total Participation</text>
+<!-- Attribute Lines -->
+<line x1="1634.5" y1="1028.0" x2="1481.4" y2="835.6" stroke="#64748B" stroke-width="1.5" />
+<line x1="1649.7" y1="1028.0" x2="1567.0" y2="771.8" stroke="#64748B" stroke-width="1.5" />
+<line x1="1660.0" y1="1028.0" x2="1660.0" y2="737.0" stroke="#64748B" stroke-width="1.5" />
+<line x1="1672.4" y1="1028.0" x2="1769.5" y2="776.9" stroke="#64748B" stroke-width="1.5" />
+<line x1="1689.3" y1="1028.0" x2="1855.4" y2="846.4" stroke="#64748B" stroke-width="1.5" />
+<line x1="507.7" y1="270.0" x2="349.7" y2="204.4" stroke="#64748B" stroke-width="1.5" />
+<line x1="482.5" y1="287.8" x2="304.5" y2="265.6" stroke="#64748B" stroke-width="1.5" />
+<line x1="482.5" y1="310.5" x2="328.7" y2="327.1" stroke="#64748B" stroke-width="1.5" />
+<line x1="507.7" y1="330.0" x2="359.0" y2="391.7" stroke="#64748B" stroke-width="1.5" />
+<line x1="551.2" y1="270.0" x2="480.7" y2="196.6" stroke="#64748B" stroke-width="1.5" />
+<line x1="554.8" y1="330.0" x2="493.1" y2="403.5" stroke="#64748B" stroke-width="1.5" />
+<line x1="507.7" y1="650.0" x2="349.7" y2="584.4" stroke="#64748B" stroke-width="1.5" />
+<line x1="477.5" y1="667.4" x2="348.7" y2="651.5" stroke="#64748B" stroke-width="1.5" />
+<line x1="477.5" y1="691.0" x2="328.7" y2="707.1" stroke="#64748B" stroke-width="1.5" />
+<line x1="507.7" y1="710.0" x2="356.6" y2="772.7" stroke="#64748B" stroke-width="1.5" />
+<line x1="547.5" y1="650.0" x2="471.9" y2="580.2" stroke="#64748B" stroke-width="1.5" />
+<line x1="574.4" y1="650.0" x2="559.1" y2="567.0" stroke="#64748B" stroke-width="1.5" />
+<line x1="552.4" y1="710.0" x2="484.5" y2="783.8" stroke="#64748B" stroke-width="1.5" />
+<line x1="502.0" y1="1030.0" x2="355.8" y2="973.8" stroke="#64748B" stroke-width="1.5" />
+<line x1="482.5" y1="1050.7" x2="318.5" y2="1035.1" stroke="#64748B" stroke-width="1.5" />
+<line x1="482.5" y1="1073.7" x2="346.6" y2="1092.8" stroke="#64748B" stroke-width="1.5" />
+<line x1="513.5" y1="1090.0" x2="361.5" y2="1158.5" stroke="#64748B" stroke-width="1.5" />
+<line x1="550.0" y1="1030.0" x2="486.1" y2="966.1" stroke="#64748B" stroke-width="1.5" />
+<line x1="552.5" y1="1090.0" x2="489.4" y2="1158.8" stroke="#64748B" stroke-width="1.5" />
+<line x1="462.5" y1="1416.1" x2="352.3" y2="1393.6" stroke="#64748B" stroke-width="1.5" />
+<line x1="462.5" y1="1463.5" x2="372.8" y2="1481.4" stroke="#64748B" stroke-width="1.5" />
+<line x1="492.5" y1="1792.0" x2="368.2" y2="1752.2" stroke="#64748B" stroke-width="1.5" />
+<line x1="492.5" y1="1821.6" x2="372.9" y2="1823.7" stroke="#64748B" stroke-width="1.5" />
+<line x1="495.3" y1="1850.0" x2="387.3" y2="1888.2" stroke="#64748B" stroke-width="1.5" />
+<line x1="763.1" y1="2150.0" x2="688.6" y2="2173.0" stroke="#64748B" stroke-width="1.5" />
+<line x1="820.0" y1="2150.0" x2="687.9" y2="2249.0" stroke="#64748B" stroke-width="1.5" />
+<line x1="840.7" y1="2150.0" x2="729.1" y2="2323.2" stroke="#64748B" stroke-width="1.5" />
+<line x1="858.3" y1="2150.0" x2="846.2" y2="2363.0" stroke="#64748B" stroke-width="1.5" />
+<line x1="876.6" y1="2150.0" x2="977.9" y2="2333.1" stroke="#64748B" stroke-width="1.5" />
+<line x1="898.4" y1="2150.0" x2="1038.0" y2="2259.0" stroke="#64748B" stroke-width="1.5" />
+<line x1="932.4" y1="2150.0" x2="1017.7" y2="2185.4" stroke="#64748B" stroke-width="1.5" />
+<line x1="1311.2" y1="2150.0" x2="1219.2" y2="2221.3" stroke="#64748B" stroke-width="1.5" />
+<line x1="1338.8" y1="2150.0" x2="1283.2" y2="2298.1" stroke="#64748B" stroke-width="1.5" />
+<line x1="1361.2" y1="2150.0" x2="1416.8" y2="2298.1" stroke="#64748B" stroke-width="1.5" />
+<line x1="1390.0" y1="2150.0" x2="1482.1" y2="2219.0" stroke="#64748B" stroke-width="1.5" />
+<line x1="1760.0" y1="2150.0" x2="1661.8" y2="2199.1" stroke="#64748B" stroke-width="1.5" />
+<line x1="1791.7" y1="2150.0" x2="1675.3" y2="2273.4" stroke="#64748B" stroke-width="1.5" />
+<line x1="1810.8" y1="2150.0" x2="1751.7" y2="2343.1" stroke="#64748B" stroke-width="1.5" />
+<line x1="1826.7" y1="2150.0" x2="1870.1" y2="2343.1" stroke="#64748B" stroke-width="1.5" />
+<line x1="1845.9" y1="2150.0" x2="1961.3" y2="2283.4" stroke="#64748B" stroke-width="1.5" />
+<line x1="1873.2" y1="2150.0" x2="1978.8" y2="2209.6" stroke="#64748B" stroke-width="1.5" />
+<line x1="1927.5" y1="2142.8" x2="1932.4" y2="2143.8" stroke="#64748B" stroke-width="1.5" />
+<line x1="2226.4" y1="2150.0" x2="2141.7" y2="2225.6" stroke="#64748B" stroke-width="1.5" />
+<line x1="2250.5" y1="2150.0" x2="2201.9" y2="2303.1" stroke="#64748B" stroke-width="1.5" />
+<line x1="2271.0" y1="2150.0" x2="2327.0" y2="2303.1" stroke="#64748B" stroke-width="1.5" />
+<line x1="2296.0" y1="2150.0" x2="2386.2" y2="2225.2" stroke="#64748B" stroke-width="1.5" />
+<line x1="2341.5" y1="509.0" x2="2223.5" y2="413.9" stroke="#64748B" stroke-width="1.5" />
+<line x1="2368.1" y1="509.0" x2="2313.4" y2="366.9" stroke="#64748B" stroke-width="1.5" />
+<line x1="2389.5" y1="509.0" x2="2433.3" y2="366.9" stroke="#64748B" stroke-width="1.5" />
+<line x1="2417.4" y1="509.0" x2="2530.7" y2="415.2" stroke="#64748B" stroke-width="1.5" />
+<line x1="2464.7" y1="509.0" x2="2544.4" y2="479.8" stroke="#64748B" stroke-width="1.5" />
+<line x1="3192.8" y1="509.0" x2="3092.8" y2="395.3" stroke="#64748B" stroke-width="1.5" />
+<line x1="3217.0" y1="509.0" x2="3202.1" y2="352.0" stroke="#64748B" stroke-width="1.5" />
+<line x1="3238.9" y1="509.0" x2="3331.8" y2="356.6" stroke="#64748B" stroke-width="1.5" />
+<line x1="3272.4" y1="509.0" x2="3430.2" y2="415.6" stroke="#64748B" stroke-width="1.5" />
+<line x1="3317.5" y1="518.7" x2="3435.9" y2="492.9" stroke="#64748B" stroke-width="1.5" />
+<line x1="3317.5" y1="548.9" x2="3419.9" y2="558.2" stroke="#64748B" stroke-width="1.5" />
+<line x1="3292.3" y1="571.0" x2="3424.3" y2="627.5" stroke="#64748B" stroke-width="1.5" />
+<line x1="3246.0" y1="571.0" x2="3332.5" y2="674.1" stroke="#64748B" stroke-width="1.5" />
+<line x1="3261.9" y1="1009.0" x2="3445.0" y2="873.5" stroke="#64748B" stroke-width="1.5" />
+<line x1="3292.3" y1="1009.0" x2="3494.3" y2="922.5" stroke="#64748B" stroke-width="1.5" />
+<line x1="3312.5" y1="1019.9" x2="3521.6" y2="974.4" stroke="#64748B" stroke-width="1.5" />
+<line x1="3312.5" y1="1036.1" x2="3502.7" y2="1028.1" stroke="#64748B" stroke-width="1.5" />
+<line x1="3312.5" y1="1051.6" x2="3494.4" y2="1074.3" stroke="#64748B" stroke-width="1.5" />
+<line x1="3312.5" y1="1067.8" x2="3518.3" y2="1129.5" stroke="#64748B" stroke-width="1.5" />
+<line x1="3281.1" y1="1071.0" x2="3507.0" y2="1185.7" stroke="#64748B" stroke-width="1.5" />
+<line x1="3258.8" y1="1071.0" x2="3469.6" y2="1239.6" stroke="#64748B" stroke-width="1.5" />
+<line x1="3245.2" y1="1009.0" x2="3398.0" y2="820.9" stroke="#64748B" stroke-width="1.5" />
+<line x1="2355.3" y1="1551.0" x2="2271.5" y2="1581.6" stroke="#64748B" stroke-width="1.5" />
+<line x1="2397.6" y1="1551.0" x2="2260.5" y2="1651.4" stroke="#64748B" stroke-width="1.5" />
+<line x1="2418.0" y1="1551.0" x2="2295.3" y2="1723.5" stroke="#64748B" stroke-width="1.5" />
+<line x1="2430.8" y1="1551.0" x2="2361.5" y2="1783.0" stroke="#64748B" stroke-width="1.5" />
+<line x1="2444.6" y1="1551.0" x2="2481.8" y2="1803.0" stroke="#64748B" stroke-width="1.5" />
+<line x1="2458.6" y1="1551.0" x2="2592.0" y2="1773.4" stroke="#64748B" stroke-width="1.5" />
+<line x1="2476.0" y1="1551.0" x2="2665.1" y2="1713.6" stroke="#64748B" stroke-width="1.5" />
+<line x1="2500.9" y1="1551.0" x2="2685.4" y2="1644.9" stroke="#64748B" stroke-width="1.5" />
+<line x1="2527.5" y1="1544.8" x2="2649.6" y2="1579.3" stroke="#64748B" stroke-width="1.5" />
+<line x1="3196.5" y1="1551.0" x2="3110.7" y2="1664.3" stroke="#64748B" stroke-width="1.5" />
+<line x1="3223.6" y1="1551.0" x2="3242.4" y2="1713.0" stroke="#64748B" stroke-width="1.5" />
+<line x1="3247.8" y1="1551.0" x2="3375.9" y2="1693.8" stroke="#64748B" stroke-width="1.5" />
+<line x1="3283.2" y1="1551.0" x2="3452.2" y2="1633.9" stroke="#64748B" stroke-width="1.5" />
+<line x1="3337.5" y1="1539.2" x2="3430.8" y2="1554.5" stroke="#64748B" stroke-width="1.5" />
+<line x1="1958.5" y1="1391.4" x2="1890.1" y2="1449.0" stroke="#64748B" stroke-width="1.5" />
+<!-- Relationship Lines -->
+<line x1="1618.9" y1="1028.0" x2="1152.0" y2="664.9" stroke="#334155" stroke-width="2.0" />
+<line x1="626.3" y1="332.1" x2="1082.1" y2="619.1" stroke="#334155" stroke-width="1.8" />
+<line x1="629.0" y1="327.9" x2="1084.8" y2="614.9" stroke="#334155" stroke-width="1.8" />
+<line x1="1577.7" y1="1028.0" x2="1166.8" y2="868.2" stroke="#334155" stroke-width="2.0" />
+<line x1="674.5" y1="712.4" x2="1067.7" y2="836.2" stroke="#334155" stroke-width="1.8" />
+<line x1="676.0" y1="707.6" x2="1069.2" y2="831.4" stroke="#334155" stroke-width="1.8" />
+<line x1="1572.5" y1="1060.0" x2="1212.5" y2="1060.0" stroke="#334155" stroke-width="2.0" />
+<line x1="677.5" y1="1062.5" x2="1027.5" y2="1062.5" stroke="#334155" stroke-width="1.8" />
+<line x1="677.5" y1="1057.5" x2="1027.5" y2="1057.5" stroke="#334155" stroke-width="1.8" />
+<line x1="1577.7" y1="1092.0" x2="1171.3" y2="1250.1" stroke="#334155" stroke-width="2.0" />
+<line x1="676.0" y1="1412.4" x2="1063.9" y2="1290.3" stroke="#334155" stroke-width="1.8" />
+<line x1="674.5" y1="1407.6" x2="1062.4" y2="1285.5" stroke="#334155" stroke-width="1.8" />
+<line x1="1617.9" y1="1092.0" x2="1153.1" y2="1444.9" stroke="#334155" stroke-width="2.0" />
+<line x1="627.6" y1="1792.1" x2="1084.7" y2="1495.8" stroke="#334155" stroke-width="1.8" />
+<line x1="624.9" y1="1787.9" x2="1082.0" y2="1491.6" stroke="#334155" stroke-width="1.8" />
+<line x1="1635.6" y1="1092.0" x2="1263.1" y2="1579.8" stroke="#334155" stroke-width="2.0" />
+<line x1="884.4" y1="2091.5" x2="1219.4" y2="1641.9" stroke="#334155" stroke-width="1.8" />
+<line x1="880.3" y1="2088.5" x2="1215.4" y2="1638.9" stroke="#334155" stroke-width="1.8" />
+<line x1="1650.4" y1="1092.0" x2="1505.5" y2="1575.0" stroke="#334155" stroke-width="2.0" />
+<line x1="1360.9" y1="2090.7" x2="1487.4" y2="1645.9" stroke="#334155" stroke-width="1.8" />
+<line x1="1356.1" y1="2089.3" x2="1482.6" y2="1644.5" stroke="#334155" stroke-width="1.8" />
+<line x1="1664.9" y1="1092.0" x2="1739.5" y2="1574.3" stroke="#334155" stroke-width="2.0" />
+<line x1="1818.1" y1="2089.6" x2="1752.7" y2="1645.5" stroke="#334155" stroke-width="1.8" />
+<line x1="1813.1" y1="2090.4" x2="1747.8" y2="1646.2" stroke="#334155" stroke-width="1.8" />
+<line x1="1677.7" y1="1092.0" x2="1947.6" y2="1578.6" stroke="#334155" stroke-width="2.0" />
+<line x1="2244.8" y1="2088.7" x2="1985.2" y2="1639.9" stroke="#334155" stroke-width="1.8" />
+<line x1="2240.5" y1="2091.3" x2="1980.9" y2="1642.4" stroke="#334155" stroke-width="1.8" />
+<line x1="1702.7" y1="1028.0" x2="1987.9" y2="814.1" stroke="#334155" stroke-width="2.0" />
+<line x1="2333.9" y1="568.9" x2="2052.2" y2="764.6" stroke="#334155" stroke-width="1.8" />
+<line x1="2336.8" y1="573.1" x2="2055.1" y2="768.7" stroke="#334155" stroke-width="1.8" />
+<line x1="2465.0" y1="540.0" x2="2715.0" y2="540.0" stroke="#334155" stroke-width="2.0" />
+<line x1="3122.5" y1="537.5" x2="2885.0" y2="537.5" stroke="#334155" stroke-width="1.8" />
+<line x1="3122.5" y1="542.5" x2="2885.0" y2="542.5" stroke="#334155" stroke-width="1.8" />
+<line x1="3220.0" y1="1009.0" x2="3220.0" y2="831.0" stroke="#334155" stroke-width="2.0" />
+<line x1="3220.0" y1="571.0" x2="3220.0" y2="749.0" stroke="#334155" stroke-width="2.0" />
+<line x1="1747.5" y1="1079.4" x2="2045.3" y2="1145.6" stroke="#334155" stroke-width="2.0" />
+<line x1="2411.6" y1="1489.0" x2="2136.5" y2="1188.9" stroke="#334155" stroke-width="2.0" />
+<line x1="1694.6" y1="1092.0" x2="1960.5" y2="1337.8" stroke="#334155" stroke-width="2.0" />
+<line x1="2352.5" y1="1489.9" x2="2042.4" y2="1383.0" stroke="#334155" stroke-width="2.0" />
+<line x1="2527.5" y1="1520.0" x2="2735.0" y2="1520.0" stroke="#334155" stroke-width="2.0" />
+<line x1="3102.5" y1="1517.5" x2="2905.0" y2="1517.5" stroke="#334155" stroke-width="1.8" />
+<line x1="3102.5" y1="1522.5" x2="2905.0" y2="1522.5" stroke="#334155" stroke-width="1.8" />
+<line x1="3220.0" y1="1071.0" x2="3220.0" y2="1240.0" stroke="#334155" stroke-width="2.0" />
+<line x1="3220.0" y1="1489.0" x2="3220.0" y2="1320.0" stroke="#334155" stroke-width="2.0" />
+<!-- Relationships (Diamonds) -->
+<polygon points="1120,602.0 1212.5,640 1120,678.0 1027.5,640" fill="#FEF3C7" stroke="#92400E" stroke-width="2" filter="url(#softShadow)" />
+<polygon points="1120,607.0 1205.5,640 1120,673.0 1034.5,640" fill="none" stroke="#92400E" stroke-width="1.5" />
+<text x="1120" y="640" class="rel-label">HAS_PROFILE</text>
+<polygon points="1120,812.0 1210.0,850 1120,888.0 1030.0,850" fill="#FEF3C7" stroke="#92400E" stroke-width="2" filter="url(#softShadow)" />
+<polygon points="1120,817.0 1203.0,850 1120,883.0 1037.0,850" fill="none" stroke="#92400E" stroke-width="1.5" />
+<text x="1120" y="850" class="rel-label">SETS_GOALS</text>
+<polygon points="1120,1022.0 1212.5,1060 1120,1098.0 1027.5,1060" fill="#FEF3C7" stroke="#92400E" stroke-width="2" filter="url(#softShadow)" />
+<polygon points="1120,1027.0 1205.5,1060 1120,1093.0 1034.5,1060" fill="none" stroke="#92400E" stroke-width="1.5" />
+<text x="1120" y="1060" class="rel-label">CONFIGURES</text>
+<polygon points="1120,1231.0 1225.0,1270 1120,1309.0 1015.0,1270" fill="#FEF3C7" stroke="#92400E" stroke-width="2" filter="url(#softShadow)" />
+<polygon points="1120,1236.0 1218.0,1270 1120,1304.0 1022.0,1270" fill="none" stroke="#92400E" stroke-width="1.5" />
+<text x="1120" y="1270" class="rel-label">HAS_PREFERENCE</text>
+<polygon points="1120,1432.0 1217.5,1470 1120,1508.0 1022.5,1470" fill="#FEF3C7" stroke="#92400E" stroke-width="2" filter="url(#softShadow)" />
+<polygon points="1120,1437.0 1210.5,1470 1120,1503.0 1029.5,1470" fill="none" stroke="#92400E" stroke-width="1.5" />
+<text x="1120" y="1470" class="rel-label">HAS_ALLERGEN</text>
+<polygon points="1240,1571.0 1342.5,1610 1240,1649.0 1137.5,1610" fill="#FEF3C7" stroke="#92400E" stroke-width="2" filter="url(#softShadow)" />
+<polygon points="1240,1576.0 1335.5,1610 1240,1644.0 1144.5,1610" fill="none" stroke="#92400E" stroke-width="1.5" />
+<text x="1240" y="1610" class="rel-label">LOGS_NUTRITION</text>
+<polygon points="1495,1571.0 1597.5,1610 1495,1649.0 1392.5,1610" fill="#FEF3C7" stroke="#92400E" stroke-width="2" filter="url(#softShadow)" />
+<polygon points="1495,1576.0 1590.5,1610 1495,1644.0 1399.5,1610" fill="none" stroke="#92400E" stroke-width="1.5" />
+<text x="1495" y="1610" class="rel-label">LOGS_HYDRATION</text>
+<polygon points="1745,1572.0 1837.5,1610 1745,1648.0 1652.5,1610" fill="#FEF3C7" stroke="#92400E" stroke-width="2" filter="url(#softShadow)" />
+<polygon points="1745,1577.0 1830.5,1610 1745,1643.0 1659.5,1610" fill="none" stroke="#92400E" stroke-width="1.5" />
+<text x="1745" y="1610" class="rel-label">STARTS_FAST</text>
+<polygon points="1965,1572.0 2065.0,1610 1965,1648.0 1865.0,1610" fill="#FEF3C7" stroke="#92400E" stroke-width="2" filter="url(#softShadow)" />
+<polygon points="1965,1577.0 2058.0,1610 1965,1643.0 1872.0,1610" fill="none" stroke="#92400E" stroke-width="1.5" />
+<text x="1965" y="1610" class="rel-label">TRACKS_WEIGHT</text>
+<polygon points="2020,752.0 2107.5,790 2020,828.0 1932.5,790" fill="#FFFBEB" stroke="#B45309" stroke-width="2" filter="url(#softShadow)" />
+<text x="2020" y="790" class="rel-label">LOGS_MEAL</text>
+<polygon points="2800,503.0 2885.0,540 2800,577.0 2715.0,540" fill="#FEF3C7" stroke="#92400E" stroke-width="2" filter="url(#softShadow)" />
+<polygon points="2800,508.0 2878.0,540 2800,572.0 2722.0,540" fill="none" stroke="#92400E" stroke-width="1.5" />
+<text x="2800" y="540" class="rel-label">CONTAINS</text>
+<polygon points="3220,749.0 3342.5,790 3220,831.0 3097.5,790" fill="#FFFBEB" stroke="#B45309" stroke-width="2" filter="url(#softShadow)" />
+<text x="3220" y="790" class="rel-label">REFERENCED_IN_MEAL</text>
+<polygon points="2110,1121.0 2212.5,1160 2110,1199.0 2007.5,1160" fill="#FFFBEB" stroke="#B45309" stroke-width="2" filter="url(#softShadow)" />
+<text x="2110" y="1160" class="rel-label">CREATES_RECIPE</text>
+<polygon points="1990,1326.0 2087.5,1365 1990,1404.0 1892.5,1365" fill="#FFFBEB" stroke="#B45309" stroke-width="2" filter="url(#softShadow)" />
+<text x="1990" y="1365" class="rel-label">SAVES_RECIPE</text>
+<polygon points="2820,1483.0 2905.0,1520 2820,1557.0 2735.0,1520" fill="#FEF3C7" stroke="#92400E" stroke-width="2" filter="url(#softShadow)" />
+<polygon points="2820,1488.0 2898.0,1520 2820,1552.0 2742.0,1520" fill="none" stroke="#92400E" stroke-width="1.5" />
+<text x="2820" y="1520" class="rel-label">REQUIRES</text>
+<polygon points="3220,1240.0 3332.5,1280 3220,1320.0 3107.5,1280" fill="#FFFBEB" stroke="#B45309" stroke-width="2" filter="url(#softShadow)" />
+<text x="3220" y="1280" class="rel-label">USED_IN_RECIPE</text>
+<!-- Entities (Rectangles) -->
+<rect x="1572.5" y="1028.0" width="175" height="64" rx="4" fill="#EEF2FF" stroke="#1E3A8A" stroke-width="2.2" filter="url(#softShadow)" />
+<text x="1660" y="1060" class="entity-label">users</text>
+<rect x="482.5" y="270.0" width="195" height="60" rx="4" fill="#ECFDF5" stroke="#065F46" stroke-width="2.2" filter="url(#softShadow)" />
+<rect x="487.5" y="275.0" width="185" height="50" rx="2" fill="none" stroke="#065F46" stroke-width="1.5" />
+<text x="580" y="300" class="entity-label">user_profiles</text>
+<rect x="477.5" y="650.0" width="205" height="60" rx="4" fill="#ECFDF5" stroke="#065F46" stroke-width="2.2" filter="url(#softShadow)" />
+<rect x="482.5" y="655.0" width="195" height="50" rx="2" fill="none" stroke="#065F46" stroke-width="1.5" />
+<text x="580" y="680" class="entity-label">nutrition_goals</text>
+<rect x="482.5" y="1030.0" width="195" height="60" rx="4" fill="#ECFDF5" stroke="#065F46" stroke-width="2.2" filter="url(#softShadow)" />
+<rect x="487.5" y="1035.0" width="185" height="50" rx="2" fill="none" stroke="#065F46" stroke-width="1.5" />
+<text x="580" y="1060" class="entity-label">user_settings</text>
+<rect x="462.5" y="1410.0" width="235" height="60" rx="4" fill="#ECFDF5" stroke="#065F46" stroke-width="2.2" filter="url(#softShadow)" />
+<rect x="467.5" y="1415.0" width="225" height="50" rx="2" fill="none" stroke="#065F46" stroke-width="1.5" />
+<text x="580" y="1440" class="entity-label">dietary_preferences</text>
+<rect x="492.5" y="1790.0" width="175" height="60" rx="4" fill="#ECFDF5" stroke="#065F46" stroke-width="2.2" filter="url(#softShadow)" />
+<rect x="497.5" y="1795.0" width="165" height="50" rx="2" fill="none" stroke="#065F46" stroke-width="1.5" />
+<text x="580" y="1820" class="entity-label">allergens</text>
+<rect x="747.5" y="2090.0" width="225" height="60" rx="4" fill="#ECFDF5" stroke="#065F46" stroke-width="2.2" filter="url(#softShadow)" />
+<rect x="752.5" y="2095.0" width="215" height="50" rx="2" fill="none" stroke="#065F46" stroke-width="1.5" />
+<text x="860" y="2120" class="entity-label">nutrition_records</text>
+<rect x="1237.5" y="2090.0" width="225" height="60" rx="4" fill="#ECFDF5" stroke="#065F46" stroke-width="2.2" filter="url(#softShadow)" />
+<rect x="1242.5" y="2095.0" width="215" height="50" rx="2" fill="none" stroke="#065F46" stroke-width="1.5" />
+<text x="1350" y="2120" class="entity-label">hydration_records</text>
+<rect x="1712.5" y="2090.0" width="215" height="60" rx="4" fill="#ECFDF5" stroke="#065F46" stroke-width="2.2" filter="url(#softShadow)" />
+<rect x="1717.5" y="2095.0" width="205" height="50" rx="2" fill="none" stroke="#065F46" stroke-width="1.5" />
+<text x="1820" y="2120" class="entity-label">fasting_sessions</text>
+<rect x="2157.5" y="2090.0" width="205" height="60" rx="4" fill="#ECFDF5" stroke="#065F46" stroke-width="2.2" filter="url(#softShadow)" />
+<rect x="2162.5" y="2095.0" width="195" height="50" rx="2" fill="none" stroke="#065F46" stroke-width="1.5" />
+<text x="2260" y="2120" class="entity-label">weight_records</text>
+<rect x="2295.0" y="509.0" width="170" height="62" rx="4" fill="#EEF2FF" stroke="#1E3A8A" stroke-width="2.2" filter="url(#softShadow)" />
+<text x="2380" y="540" class="entity-label">meals</text>
+<rect x="3122.5" y="509.0" width="195" height="62" rx="4" fill="#ECFDF5" stroke="#065F46" stroke-width="2.2" filter="url(#softShadow)" />
+<rect x="3127.5" y="514.0" width="185" height="52" rx="2" fill="none" stroke="#065F46" stroke-width="1.5" />
+<text x="3220" y="540" class="entity-label">meal_items</text>
+<rect x="3127.5" y="1009.0" width="185" height="62" rx="4" fill="#EEF2FF" stroke="#1E3A8A" stroke-width="2.2" filter="url(#softShadow)" />
+<text x="3220" y="1040" class="entity-label">food_items</text>
+<rect x="2352.5" y="1489.0" width="175" height="62" rx="4" fill="#EEF2FF" stroke="#1E3A8A" stroke-width="2.2" filter="url(#softShadow)" />
+<text x="2440" y="1520" class="entity-label">recipes</text>
+<rect x="3102.5" y="1489.0" width="235" height="62" rx="4" fill="#ECFDF5" stroke="#065F46" stroke-width="2.2" filter="url(#softShadow)" />
+<rect x="3107.5" y="1494.0" width="225" height="52" rx="2" fill="none" stroke="#065F46" stroke-width="1.5" />
+<text x="3220" y="1520" class="entity-label">recipe_ingredients</text>
+<!-- Attributes (Ovals) -->
+<ellipse cx="1465" cy="815" rx="46" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="1.6" filter="url(#softShadow)" />
+<text x="1465" y="815" class="attr-pk">id</text>
+<line x1="1456.2" y1="824.0" x2="1473.8" y2="824.0" stroke="#0F172A" stroke-width="1.5" />
+<ellipse cx="1560" cy="750" rx="55" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="1.6" filter="url(#softShadow)" />
+<text x="1560" y="750" class="attr-label">email</text>
+<line x1="1538.0" y1="759.0" x2="1582.0" y2="759.0" stroke="#0F172A" stroke-width="1.5" stroke-dasharray="4,3" />
+<ellipse cx="1660" cy="715" rx="48" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="1.6" filter="url(#softShadow)" />
+<text x="1660" y="715" class="attr-label">name</text>
+<ellipse cx="1778" cy="755" rx="104" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="1.6" filter="url(#softShadow)" />
+<text x="1778" y="755" class="attr-label">password_hash</text>
+<ellipse cx="1875" cy="825" rx="86" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="1.6" filter="url(#softShadow)" />
+<text x="1875" y="825" class="attr-label">created_at</text>
+<ellipse cx="315" cy="190" rx="46" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="1.6" filter="url(#softShadow)" />
+<text x="315" y="190" class="attr-pk">id</text>
+<line x1="306.2" y1="199.0" x2="323.8" y2="199.0" stroke="#0F172A" stroke-width="1.5" />
+<ellipse cx="260" cy="260" rx="46" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="1.6" filter="url(#softShadow)" />
+<text x="260" y="260" class="attr-label">age</text>
+<ellipse cx="255" cy="335" rx="79" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="1.6" filter="url(#softShadow)" />
+<text x="255" y="335" class="attr-label">height_cm</text>
+<ellipse cx="315" cy="410" rx="79" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="1.6" filter="url(#softShadow)" />
+<text x="315" y="410" class="attr-label">weight_kg</text>
+<ellipse cx="460" cy="175" rx="110" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="1.6" filter="url(#softShadow)" />
+<text x="460" y="175" class="attr-label">activity_level</text>
+<ellipse cx="475" cy="425" rx="86" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="1.6" filter="url(#softShadow)" />
+<text x="475" y="425" class="attr-label">avatar_url</text>
+<ellipse cx="315" cy="570" rx="46" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="1.6" filter="url(#softShadow)" />
+<text x="315" y="570" class="attr-pk">id</text>
+<line x1="306.2" y1="579.0" x2="323.8" y2="579.0" stroke="#0F172A" stroke-width="1.5" />
+<ellipse cx="255" cy="640" rx="110" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="1.6" filter="url(#softShadow)" />
+<text x="255" y="640" class="attr-label">daily_calories</text>
+<ellipse cx="255" cy="715" rx="79" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="1.6" filter="url(#softShadow)" />
+<text x="255" y="715" class="attr-label">protein_g</text>
+<ellipse cx="315" cy="790" rx="67" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="1.6" filter="url(#softShadow)" />
+<text x="315" y="790" class="attr-label">carbs_g</text>
+<ellipse cx="450" cy="560" rx="55" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="1.6" filter="url(#softShadow)" />
+<text x="450" y="560" class="attr-label">fat_g</text>
+<ellipse cx="555" cy="545" rx="67" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="1.6" filter="url(#softShadow)" />
+<text x="555" y="545" class="attr-label">fiber_g</text>
+<ellipse cx="465" cy="805" rx="73" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="1.6" filter="url(#softShadow)" />
+<text x="465" y="805" class="attr-label">water_ml</text>
+<ellipse cx="320" cy="960" rx="46" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="1.6" filter="url(#softShadow)" />
+<text x="320" y="960" class="attr-pk">id</text>
+<line x1="311.2" y1="969.0" x2="328.8" y2="969.0" stroke="#0F172A" stroke-width="1.5" />
+<ellipse cx="265" cy="1030" rx="55" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="1.6" filter="url(#softShadow)" />
+<text x="265" y="1030" class="attr-label">theme</text>
+<ellipse cx="260" cy="1105" rx="104" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="1.6" filter="url(#softShadow)" />
+<text x="260" y="1105" class="attr-label">notifications</text>
+<ellipse cx="325" cy="1175" rx="55" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="1.6" filter="url(#softShadow)" />
+<text x="325" y="1175" class="attr-label">units</text>
+<ellipse cx="465" cy="945" rx="73" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="1.6" filter="url(#softShadow)" />
+<text x="465" y="945" class="attr-label">language</text>
+<ellipse cx="470" cy="1180" rx="73" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="1.6" filter="url(#softShadow)" />
+<text x="470" y="1180" class="attr-label">timezone</text>
+<ellipse cx="310" cy="1385" rx="46" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="1.6" filter="url(#softShadow)" />
+<text x="310" y="1385" class="attr-pk">id</text>
+<line x1="301.2" y1="1394.0" x2="318.8" y2="1394.0" stroke="#0F172A" stroke-width="1.5" />
+<ellipse cx="305" cy="1495" rx="86" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="1.6" filter="url(#softShadow)" />
+<text x="305" y="1495" class="attr-label">preference</text>
+<ellipse cx="330" cy="1740" rx="46" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="1.6" filter="url(#softShadow)" />
+<text x="330" y="1740" class="attr-pk">id</text>
+<line x1="321.2" y1="1749.0" x2="338.8" y2="1749.0" stroke="#0F172A" stroke-width="1.5" />
+<ellipse cx="300" cy="1825" rx="73" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="1.6" filter="url(#softShadow)" />
+<text x="300" y="1825" class="attr-label">allergen</text>
+<ellipse cx="340" cy="1905" rx="73" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="1.6" filter="url(#softShadow)" />
+<text x="340" y="1905" class="attr-label">severity</text>
+<ellipse cx="650" cy="2185" rx="46" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="1.6" filter="url(#softShadow)" />
+<text x="650" y="2185" class="attr-pk">id</text>
+<line x1="641.2" y1="2194.0" x2="658.8" y2="2194.0" stroke="#0F172A" stroke-width="1.5" />
+<ellipse cx="660" cy="2270" rx="92" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="1.6" filter="url(#softShadow)" />
+<text x="660" y="2270" class="attr-label">record_date</text>
+<ellipse cx="715" cy="2345" rx="110" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="1.6" filter="url(#softShadow)" />
+<text x="715" y="2345" class="attr-label">total_calories</text>
+<ellipse cx="845" cy="2385" rx="117" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="1.6" filter="url(#softShadow)" />
+<text x="845" y="2385" class="attr-label">total_protein_g</text>
+<ellipse cx="990" cy="2355" rx="104" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="1.6" filter="url(#softShadow)" />
+<text x="990" y="2355" class="attr-label">total_carbs_g</text>
+<ellipse cx="1065" cy="2280" rx="92" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="1.6" filter="url(#softShadow)" />
+<text x="1065" y="2280" class="attr-label">total_fat_g</text>
+<ellipse cx="1065" cy="2205" rx="104" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="1.6" filter="url(#softShadow)" />
+<text x="1065" y="2205" class="attr-label">total_fiber_g</text>
+<ellipse cx="1195" cy="2240" rx="46" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="1.6" filter="url(#softShadow)" />
+<text x="1195" y="2240" class="attr-pk">id</text>
+<line x1="1186.2" y1="2249.0" x2="1203.8" y2="2249.0" stroke="#0F172A" stroke-width="1.5" />
+<ellipse cx="1275" cy="2320" rx="79" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="1.6" filter="url(#softShadow)" />
+<text x="1275" y="2320" class="attr-label">amount_ml</text>
+<ellipse cx="1425" cy="2320" rx="92" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="1.6" filter="url(#softShadow)" />
+<text x="1425" y="2320" class="attr-label">record_date</text>
+<ellipse cx="1510" cy="2240" rx="92" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="1.6" filter="url(#softShadow)" />
+<text x="1510" y="2240" class="attr-label">record_time</text>
+<ellipse cx="1630" cy="2215" rx="46" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="1.6" filter="url(#softShadow)" />
+<text x="1630" y="2215" class="attr-pk">id</text>
+<line x1="1621.2" y1="2224.0" x2="1638.8" y2="2224.0" stroke="#0F172A" stroke-width="1.5" />
+<ellipse cx="1655" cy="2295" rx="104" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="1.6" filter="url(#softShadow)" />
+<text x="1655" y="2295" class="attr-label">schedule_type</text>
+<ellipse cx="1745" cy="2365" rx="86" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="1.6" filter="url(#softShadow)" />
+<text x="1745" y="2365" class="attr-label">start_time</text>
+<ellipse cx="1875" cy="2365" rx="73" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="1.6" filter="url(#softShadow)" />
+<text x="1875" y="2365" class="attr-label">end_time</text>
+<ellipse cx="1980" cy="2305" rx="98" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="1.6" filter="url(#softShadow)" />
+<text x="1980" y="2305" class="attr-label">target_hours</text>
+<ellipse cx="2015" cy="2230" rx="98" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="1.6" filter="url(#softShadow)" />
+<text x="2015" y="2230" class="attr-label">actual_hours</text>
+<ellipse cx="1985" cy="2155" rx="61" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="1.6" filter="url(#softShadow)" />
+<text x="1985" y="2155" class="attr-label">status</text>
+<ellipse cx="2120" cy="2245" rx="46" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="1.6" filter="url(#softShadow)" />
+<text x="2120" y="2245" class="attr-pk">id</text>
+<line x1="2111.2" y1="2254.0" x2="2128.8" y2="2254.0" stroke="#0F172A" stroke-width="1.5" />
+<ellipse cx="2195" cy="2325" rx="79" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="1.6" filter="url(#softShadow)" />
+<text x="2195" y="2325" class="attr-label">weight_kg</text>
+<ellipse cx="2335" cy="2325" rx="92" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="1.6" filter="url(#softShadow)" />
+<text x="2335" y="2325" class="attr-label">record_date</text>
+<ellipse cx="2410" cy="2245" rx="55" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="1.6" filter="url(#softShadow)" />
+<text x="2410" y="2245" class="attr-label">notes</text>
+<ellipse cx="2200" cy="395" rx="46" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="1.6" filter="url(#softShadow)" />
+<text x="2200" y="395" class="attr-pk">id</text>
+<line x1="2191.2" y1="404.0" x2="2208.8" y2="404.0" stroke="#0F172A" stroke-width="1.5" />
+<ellipse cx="2305" cy="345" rx="79" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="1.6" filter="url(#softShadow)" />
+<text x="2305" y="345" class="attr-label">meal_type</text>
+<ellipse cx="2440" cy="345" rx="79" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="1.6" filter="url(#softShadow)" />
+<text x="2440" y="345" class="attr-label">meal_date</text>
+<ellipse cx="2555" cy="395" rx="61" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="1.6" filter="url(#softShadow)" />
+<text x="2555" y="395" class="attr-label">source</text>
+<ellipse cx="2585" cy="465" rx="55" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="1.6" filter="url(#softShadow)" />
+<text x="2585" y="465" class="attr-label">notes</text>
+<ellipse cx="3075" cy="375" rx="46" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="1.6" filter="url(#softShadow)" />
+<text x="3075" y="375" class="attr-pk">id</text>
+<line x1="3066.2" y1="384.0" x2="3083.8" y2="384.0" stroke="#0F172A" stroke-width="1.5" />
+<ellipse cx="3200" cy="330" rx="79" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="1.6" filter="url(#softShadow)" />
+<text x="3200" y="330" class="attr-label">food_name</text>
+<ellipse cx="3345" cy="335" rx="73" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="1.6" filter="url(#softShadow)" />
+<text x="3345" y="335" class="attr-label">quantity</text>
+<ellipse cx="3465" cy="395" rx="98" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="1.6" filter="url(#softShadow)" />
+<text x="3465" y="395" class="attr-label">serving_size</text>
+<ellipse cx="3495" cy="480" rx="73" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="1.6" filter="url(#softShadow)" />
+<text x="3495" y="480" class="attr-label">calories</text>
+<ellipse cx="3495" cy="565" rx="79" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="1.6" filter="url(#softShadow)" />
+<text x="3495" y="565" class="attr-label">protein_g</text>
+<ellipse cx="3465" cy="645" rx="67" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="1.6" filter="url(#softShadow)" />
+<text x="3465" y="645" class="attr-label">carbs_g</text>
+<ellipse cx="3350" cy="695" rx="55" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="1.6" filter="url(#softShadow)" />
+<text x="3350" y="695" class="attr-label">fat_g</text>
+<ellipse cx="3470" cy="855" rx="46" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="1.6" filter="url(#softShadow)" />
+<text x="3470" y="855" class="attr-pk">id</text>
+<line x1="3461.2" y1="864.0" x2="3478.8" y2="864.0" stroke="#0F172A" stroke-width="1.5" />
+<ellipse cx="3535" cy="905" rx="67" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="1.6" filter="url(#softShadow)" />
+<text x="3535" y="905" class="attr-label">fiber_g</text>
+<ellipse cx="3565" cy="965" rx="48" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="1.6" filter="url(#softShadow)" />
+<text x="3565" y="965" class="attr-label">name</text>
+<ellipse cx="3575" cy="1025" rx="73" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="1.6" filter="url(#softShadow)" />
+<text x="3575" y="1025" class="attr-label">category</text>
+<ellipse cx="3580" cy="1085" rx="98" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="1.6" filter="url(#softShadow)" />
+<text x="3580" y="1085" class="attr-label">serving_size</text>
+<ellipse cx="3570" cy="1145" rx="73" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="1.6" filter="url(#softShadow)" />
+<text x="3570" y="1145" class="attr-label">calories</text>
+<ellipse cx="3545" cy="1205" rx="79" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="1.6" filter="url(#softShadow)" />
+<text x="3545" y="1205" class="attr-label">protein_g</text>
+<ellipse cx="3495" cy="1260" rx="67" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="1.6" filter="url(#softShadow)" />
+<text x="3495" y="1260" class="attr-label">carbs_g</text>
+<ellipse cx="3415" cy="800" rx="55" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="1.6" filter="url(#softShadow)" />
+<text x="3415" y="800" class="attr-label">fat_g</text>
+<ellipse cx="2235" cy="1595" rx="46" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="1.6" filter="url(#softShadow)" />
+<text x="2235" y="1595" class="attr-pk">id</text>
+<line x1="2226.2" y1="1604.0" x2="2243.8" y2="1604.0" stroke="#0F172A" stroke-width="1.5" />
+<ellipse cx="2235" cy="1670" rx="48" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="1.6" filter="url(#softShadow)" />
+<text x="2235" y="1670" class="attr-label">name</text>
+<ellipse cx="2280" cy="1745" rx="73" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="1.6" filter="url(#softShadow)" />
+<text x="2280" y="1745" class="attr-label">category</text>
+<ellipse cx="2355" cy="1805" rx="104" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="1.6" filter="url(#softShadow)" />
+<text x="2355" y="1805" class="attr-label">prep_time_min</text>
+<ellipse cx="2485" cy="1825" rx="104" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="1.6" filter="url(#softShadow)" />
+<text x="2485" y="1825" class="attr-label">cook_time_min</text>
+<ellipse cx="2605" cy="1795" rx="73" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="1.6" filter="url(#softShadow)" />
+<text x="2605" y="1795" class="attr-label">servings</text>
+<ellipse cx="2690" cy="1735" rx="110" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="1.6" filter="url(#softShadow)" />
+<text x="2690" y="1735" class="attr-label">total_calories</text>
+<ellipse cx="2725" cy="1665" rx="98" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="1.6" filter="url(#softShadow)" />
+<text x="2725" y="1665" class="attr-label">dietary_tags</text>
+<ellipse cx="2705" cy="1595" rx="79" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="1.6" filter="url(#softShadow)" />
+<text x="2705" y="1595" class="attr-label">is_public</text>
+<ellipse cx="3095" cy="1685" rx="46" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="1.6" filter="url(#softShadow)" />
+<text x="3095" y="1685" class="attr-pk">id</text>
+<line x1="3086.2" y1="1694.0" x2="3103.8" y2="1694.0" stroke="#0F172A" stroke-width="1.5" />
+<ellipse cx="3245" cy="1735" rx="117" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="1.6" filter="url(#softShadow)" />
+<text x="3245" y="1735" class="attr-label">ingredient_name</text>
+<ellipse cx="3395" cy="1715" rx="73" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="1.6" filter="url(#softShadow)" />
+<text x="3395" y="1715" class="attr-label">quantity</text>
+<ellipse cx="3485" cy="1650" rx="48" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="1.6" filter="url(#softShadow)" />
+<text x="3485" y="1650" class="attr-label">unit</text>
+<ellipse cx="3495" cy="1565" rx="73" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="1.6" filter="url(#softShadow)" />
+<text x="3495" y="1565" class="attr-label">calories</text>
+<ellipse cx="1865" cy="1470" rx="86" ry="22" fill="#FFFFFF" stroke="#475569" stroke-width="1.6" filter="url(#softShadow)" />
+<text x="1865" y="1470" class="attr-label">created_at</text>
+<!-- Cardinality Labels -->
+<circle cx="1583.2" cy="982.6" r="12" fill="#FAFBFD" fill-opacity="0.95" />
+<text x="1583.2" y="982.6" class="card-label">1</text>
+<circle cx="655.7" cy="364.2" r="12" fill="#FAFBFD" fill-opacity="0.95" />
+<text x="655.7" y="364.2" class="card-label">1</text>
+<circle cx="1530.6" cy="994.7" r="12" fill="#FAFBFD" fill-opacity="0.95" />
+<text x="1530.6" y="994.7" class="card-label">1</text>
+<circle cx="711.2" cy="736.0" r="12" fill="#FAFBFD" fill-opacity="0.95" />
+<text x="711.2" y="736.0" class="card-label">1</text>
+<circle cx="1516.5" cy="1046.0" r="12" fill="#FAFBFD" fill-opacity="0.95" />
+<text x="1516.5" y="1046.0" class="card-label">1</text>
+<circle cx="719.5" cy="1074.0" r="12" fill="#FAFBFD" fill-opacity="0.95" />
+<text x="719.5" y="1074.0" class="card-label">1</text>
+<circle cx="1520.4" cy="1099.2" r="12" fill="#FAFBFD" fill-opacity="0.95" />
+<text x="1520.4" y="1099.2" class="card-label">1</text>
+<circle cx="719.6" cy="1410.7" r="12" fill="#FAFBFD" fill-opacity="0.95" />
+<text x="719.6" y="1410.7" class="card-label">N</text>
+<circle cx="1564.8" cy="1114.7" r="12" fill="#FAFBFD" fill-opacity="0.95" />
+<text x="1564.8" y="1114.7" class="card-label">1</text>
+<circle cx="669.1" cy="1778.9" r="12" fill="#FAFBFD" fill-opacity="0.95" />
+<text x="669.1" y="1778.9" class="card-label">N</text>
+<circle cx="1590.4" cy="1128.0" r="12" fill="#FAFBFD" fill-opacity="0.95" />
+<text x="1590.4" y="1128.0" class="card-label">1</text>
+<circle cx="918.7" cy="2064.7" r="12" fill="#FAFBFD" fill-opacity="0.95" />
+<text x="918.7" y="2064.7" class="card-label">N</text>
+<circle cx="1620.9" cy="1141.6" r="12" fill="#FAFBFD" fill-opacity="0.95" />
+<text x="1620.9" y="1141.6" class="card-label">1</text>
+<circle cx="1383.5" cy="2053.4" r="12" fill="#FAFBFD" fill-opacity="0.95" />
+<text x="1383.5" y="2053.4" class="card-label">N</text>
+<circle cx="1659.7" cy="1149.5" r="12" fill="#FAFBFD" fill-opacity="0.95" />
+<text x="1659.7" y="1149.5" class="card-label">1</text>
+<circle cx="1823.3" cy="2046.4" r="12" fill="#FAFBFD" fill-opacity="0.95" />
+<text x="1823.3" y="2046.4" class="card-label">N</text>
+<circle cx="1692.7" cy="1147.8" r="12" fill="#FAFBFD" fill-opacity="0.95" />
+<text x="1692.7" y="1147.8" class="card-label">1</text>
+<circle cx="2233.7" cy="2046.6" r="12" fill="#FAFBFD" fill-opacity="0.95" />
+<text x="2233.7" y="2046.6" class="card-label">N</text>
+<circle cx="1755.9" cy="1005.6" r="12" fill="#FAFBFD" fill-opacity="0.95" />
+<text x="1755.9" y="1005.6" class="card-label">1</text>
+<circle cx="2292.9" cy="583.5" r="12" fill="#FAFBFD" fill-opacity="0.95" />
+<text x="2292.9" y="583.5" class="card-label">N</text>
+<circle cx="2507.0" cy="554.0" r="12" fill="#FAFBFD" fill-opacity="0.95" />
+<text x="2507.0" y="554.0" class="card-label">1</text>
+<circle cx="3080.5" cy="526.0" r="12" fill="#FAFBFD" fill-opacity="0.95" />
+<text x="3080.5" y="526.0" class="card-label">N</text>
+<circle cx="3234.0" cy="967.0" r="12" fill="#FAFBFD" fill-opacity="0.95" />
+<text x="3234.0" y="967.0" class="card-label">1</text>
+<circle cx="3206.0" cy="613.0" r="12" fill="#FAFBFD" fill-opacity="0.95" />
+<text x="3206.0" y="613.0" class="card-label">N</text>
+<circle cx="1799.1" cy="1105.3" r="12" fill="#FAFBFD" fill-opacity="0.95" />
+<text x="1799.1" y="1105.3" class="card-label">1</text>
+<circle cx="2393.5" cy="1448.6" r="12" fill="#FAFBFD" fill-opacity="0.95" />
+<text x="2393.5" y="1448.6" class="card-label">N</text>
+<circle cx="1726.2" cy="1140.3" r="12" fill="#FAFBFD" fill-opacity="0.95" />
+<text x="1726.2" y="1140.3" class="card-label">M</text>
+<circle cx="2317.3" cy="1462.9" r="12" fill="#FAFBFD" fill-opacity="0.95" />
+<text x="2317.3" y="1462.9" class="card-label">N</text>
+<circle cx="2569.5" cy="1534.0" r="12" fill="#FAFBFD" fill-opacity="0.95" />
+<text x="2569.5" y="1534.0" class="card-label">1</text>
+<circle cx="3060.5" cy="1506.0" r="12" fill="#FAFBFD" fill-opacity="0.95" />
+<text x="3060.5" y="1506.0" class="card-label">N</text>
+<circle cx="3206.0" cy="1111.6" r="12" fill="#FAFBFD" fill-opacity="0.95" />
+<text x="3206.0" y="1111.6" class="card-label">1</text>
+<circle cx="3234.0" cy="1448.4" r="12" fill="#FAFBFD" fill-opacity="0.95" />
+<text x="3234.0" y="1448.4" class="card-label">N</text>
+<!-- Legend -->
+<rect x="2960" y="2040" width="780" height="410" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2" filter="url(#softShadow)" />
+<text x="2988" y="2080" class="legend-title">CHEN ER NOTATION LEGEND</text>
+<line x1="2984" y1="2098" x2="3716" y2="2098" stroke="#E2E8F0" stroke-width="1.5" />
+<rect x="2992" y="2122" width="110" height="42" rx="3" fill="#EEF2FF" stroke="#1E3A8A" stroke-width="2" />
+<text x="3047" y="2143" class="entity-label" style="font-size:13px">Entity</text>
+<text x="3122" y="2143" class="legend-text">Strong Entity</text>
+<rect x="2992" y="2186" width="110" height="42" rx="3" fill="#ECFDF5" stroke="#065F46" stroke-width="2" />
+<rect x="2997" y="2191" width="100" height="32" rx="2" fill="none" stroke="#065F46" stroke-width="1.4" />
+<text x="3047" y="2207" class="entity-label" style="font-size:12px">Weak Entity</text>
+<text x="3122" y="2207" class="legend-text">Weak / Cascade Entity</text>
+<polygon points="3047,2248 3102,2276 3047,2304 2992,2276" fill="#FFFBEB" stroke="#B45309" stroke-width="2" />
+<text x="3047" y="2276" class="rel-label" style="font-size:11px">Rel</text>
+<text x="3122" y="2276" class="legend-text">Relationship</text>
+<polygon points="3047,2326 3102,2354 3047,2382 2992,2354" fill="#FEF3C7" stroke="#92400E" stroke-width="2" />
+<polygon points="3047,2332 3094,2354 3047,2376 3000,2354" fill="none" stroke="#92400E" stroke-width="1.3" />
+<text x="3047" y="2354" class="rel-label" style="font-size:10px">ID Rel</text>
+<text x="3122" y="2354" class="legend-text">Identifying Relationship</text>
+<ellipse cx="3415" cy="2143" rx="52" ry="20" fill="#FFFFFF" stroke="#475569" stroke-width="1.6" />
+<text x="3415" y="2143" class="attr-label">attribute</text>
+<text x="3488" y="2143" class="legend-text">Simple Attribute</text>
+<ellipse cx="3415" cy="2207" rx="52" ry="20" fill="#FFFFFF" stroke="#475569" stroke-width="1.6" />
+<text x="3415" y="2207" class="attr-pk">id</text>
+<line x1="3405" y1="2216" x2="3425" y2="2216" stroke="#0F172A" stroke-width="1.5" />
+<text x="3488" y="2207" class="legend-text">Primary Key (PK)</text>
+<ellipse cx="3415" cy="2276" rx="52" ry="20" fill="#FFFFFF" stroke="#475569" stroke-width="1.6" />
+<text x="3415" y="2276" class="attr-label">email</text>
+<line x1="3395" y1="2285" x2="3435" y2="2285" stroke="#0F172A" stroke-width="1.5" stroke-dasharray="4,3" />
+<text x="3488" y="2276" class="legend-text">Unique Key (UQ)</text>
+<line x1="3365" y1="2340" x2="3465" y2="2340" stroke="#334155" stroke-width="2" />
+<text x="3488" y="2340" class="legend-text">Partial Participation</text>
+<line x1="3365.0" y1="2377.5" x2="3465.0" y2="2377.5" stroke="#334155" stroke-width="1.8" />
+<line x1="3365.0" y1="2372.5" x2="3465.0" y2="2372.5" stroke="#334155" stroke-width="1.8" />
+<text x="3488" y="2375" class="legend-text">Total Participation</text>
+<text x="2992" y="2420" class="legend-text" style="fill:#64748B;font-size:13px">Note: 1, N, M denote cardinality. SAVES_RECIPE (M:N) maps to the saved_recipes junction table.</text>
+</svg>

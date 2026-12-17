@@ -1,0 +1,660 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2470" height="1460" viewBox="0 0 2470 1460">
+<rect width="2470" height="1460" fill="#F8FAFC" />
+
+  <defs>
+    <style>
+      .title { font: 700 30px "Inter", "Helvetica Neue", Arial, sans-serif; fill: #0F172A; }
+      .subtitle { font: 500 15px "Inter", "Helvetica Neue", Arial, sans-serif; fill: #475569; }
+      .tbl-hdr { font: 700 14px "Inter", "Helvetica Neue", Arial, sans-serif; fill: #FFFFFF; dominant-baseline: central; }
+      .col-name { font: 500 13px "JetBrains Mono", "SF Mono", Menlo, monospace; fill: #0F172A; dominant-baseline: central; }
+      .col-pk { font: 700 13px "JetBrains Mono", "SF Mono", Menlo, monospace; fill: #0F172A; dominant-baseline: central; }
+      .col-type { font: 500 11.5px "JetBrains Mono", "SF Mono", Menlo, monospace; fill: #64748B; text-anchor: end; dominant-baseline: central; }
+      .badge-text { font: 700 9.5px "Inter", "Helvetica Neue", Arial, sans-serif; text-anchor: middle; dominant-baseline: central; }
+      .card-tag { font: 700 11px "Inter", "Helvetica Neue", Arial, sans-serif; text-anchor: middle; dominant-baseline: central; }
+      .legend-hdr { font: 700 13px "Inter", "Helvetica Neue", Arial, sans-serif; fill: #0F172A; }
+      .legend-txt { font: 500 12px "Inter", "Helvetica Neue", Arial, sans-serif; fill: #334155; dominant-baseline: central; }
+    </style>
+    <filter id="cardShadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0F172A" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+<text x="70" y="55" class="title">LensBite — Relational Schema &amp; Foreign-Key ER Diagram</text>
+<text x="70" y="84" class="subtitle">16 SQLite Tables • Every Foreign-Key Arrow Originates at the Exact FK Column and Terminates at the Referenced PK Row • Dashed Arrows = Nullable FKs</text>
+<text x="70" y="122" style="font:700 11.5px Inter,Arial,sans-serif;fill:#64748B;letter-spacing:0.8px">DOMAIN 1: IDENTITY &amp; PREFERENCES</text>
+<text x="640" y="122" style="font:700 11.5px Inter,Arial,sans-serif;fill:#64748B;letter-spacing:0.8px">DOMAIN 2: CORE HUB &amp; HEALTH TELEMETRY</text>
+<text x="1270" y="122" style="font:700 11.5px Inter,Arial,sans-serif;fill:#64748B;letter-spacing:0.8px">DOMAIN 3: MEALS, RECIPES &amp; SAVES</text>
+<text x="1890" y="122" style="font:700 11.5px Inter,Arial,sans-serif;fill:#64748B;letter-spacing:0.8px">DOMAIN 4: LINE ITEMS &amp; FOOD CATALOG</text>
+<!-- Table Cards -->
+<rect x="70" y="140" width="365" height="228" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" filter="url(#cardShadow)" />
+<path d="M 70 148 Q 70 140 78 140 L 427 140 Q 435 140 435 148 L 435 178 L 70 178 Z" fill="#1E3A8A" />
+<text x="84" y="159.0" class="tbl-hdr">user_profiles</text>
+<rect x="80" y="182.5" width="26" height="17" rx="4" fill="#FEF3C7" />
+<text x="93.0" y="191.0" class="badge-text" style="fill:#92400E">PK</text>
+<text x="112" y="191.0" class="col-pk">id</text>
+<text x="423" y="191.0" class="col-type">TEXT</text>
+<rect x="71" y="204" width="363" height="26" fill="#F8FAFC" />
+<line x1="71" y1="204" x2="434" y2="204" stroke="#F1F5F9" stroke-width="1" />
+<rect x="80" y="208.5" width="38" height="17" rx="4" fill="#DBEAFE" />
+<text x="99.0" y="217.0" class="badge-text" style="fill:#1E40AF">FK,UQ</text>
+<text x="124" y="217.0" class="col-name">user_id</text>
+<text x="423" y="217.0" class="col-type">TEXT</text>
+<line x1="71" y1="230" x2="434" y2="230" stroke="#F1F5F9" stroke-width="1" />
+<text x="114" y="243.0" class="col-name">age</text>
+<text x="423" y="243.0" class="col-type">INTEGER</text>
+<rect x="71" y="256" width="363" height="26" fill="#F8FAFC" />
+<line x1="71" y1="256" x2="434" y2="256" stroke="#F1F5F9" stroke-width="1" />
+<text x="114" y="269.0" class="col-name">height_cm</text>
+<text x="423" y="269.0" class="col-type">REAL</text>
+<line x1="71" y1="282" x2="434" y2="282" stroke="#F1F5F9" stroke-width="1" />
+<text x="114" y="295.0" class="col-name">weight_kg</text>
+<text x="423" y="295.0" class="col-type">REAL</text>
+<rect x="71" y="308" width="363" height="26" fill="#F8FAFC" />
+<line x1="71" y1="308" x2="434" y2="308" stroke="#F1F5F9" stroke-width="1" />
+<text x="114" y="321.0" class="col-name">activity_level</text>
+<text x="423" y="321.0" class="col-type">TEXT</text>
+<line x1="71" y1="334" x2="434" y2="334" stroke="#F1F5F9" stroke-width="1" />
+<text x="114" y="347.0" class="col-name">avatar_url</text>
+<text x="423" y="347.0" class="col-type">TEXT</text>
+<rect x="70" y="405" width="365" height="254" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" filter="url(#cardShadow)" />
+<path d="M 70 413 Q 70 405 78 405 L 427 405 Q 435 405 435 413 L 435 443 L 70 443 Z" fill="#1E3A8A" />
+<text x="84" y="424.0" class="tbl-hdr">nutrition_goals</text>
+<rect x="80" y="447.5" width="26" height="17" rx="4" fill="#FEF3C7" />
+<text x="93.0" y="456.0" class="badge-text" style="fill:#92400E">PK</text>
+<text x="112" y="456.0" class="col-pk">id</text>
+<text x="423" y="456.0" class="col-type">TEXT</text>
+<rect x="71" y="469" width="363" height="26" fill="#F8FAFC" />
+<line x1="71" y1="469" x2="434" y2="469" stroke="#F1F5F9" stroke-width="1" />
+<rect x="80" y="473.5" width="38" height="17" rx="4" fill="#DBEAFE" />
+<text x="99.0" y="482.0" class="badge-text" style="fill:#1E40AF">FK,UQ</text>
+<text x="124" y="482.0" class="col-name">user_id</text>
+<text x="423" y="482.0" class="col-type">TEXT</text>
+<line x1="71" y1="495" x2="434" y2="495" stroke="#F1F5F9" stroke-width="1" />
+<text x="114" y="508.0" class="col-name">daily_calories</text>
+<text x="423" y="508.0" class="col-type">INTEGER</text>
+<rect x="71" y="521" width="363" height="26" fill="#F8FAFC" />
+<line x1="71" y1="521" x2="434" y2="521" stroke="#F1F5F9" stroke-width="1" />
+<text x="114" y="534.0" class="col-name">protein_g</text>
+<text x="423" y="534.0" class="col-type">REAL</text>
+<line x1="71" y1="547" x2="434" y2="547" stroke="#F1F5F9" stroke-width="1" />
+<text x="114" y="560.0" class="col-name">carbs_g</text>
+<text x="423" y="560.0" class="col-type">REAL</text>
+<rect x="71" y="573" width="363" height="26" fill="#F8FAFC" />
+<line x1="71" y1="573" x2="434" y2="573" stroke="#F1F5F9" stroke-width="1" />
+<text x="114" y="586.0" class="col-name">fat_g</text>
+<text x="423" y="586.0" class="col-type">REAL</text>
+<line x1="71" y1="599" x2="434" y2="599" stroke="#F1F5F9" stroke-width="1" />
+<text x="114" y="612.0" class="col-name">fiber_g</text>
+<text x="423" y="612.0" class="col-type">REAL</text>
+<rect x="71" y="625" width="363" height="26" fill="#F8FAFC" />
+<line x1="71" y1="625" x2="434" y2="625" stroke="#F1F5F9" stroke-width="1" />
+<text x="114" y="638.0" class="col-name">water_ml</text>
+<text x="423" y="638.0" class="col-type">INTEGER</text>
+<rect x="70" y="695" width="365" height="228" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" filter="url(#cardShadow)" />
+<path d="M 70 703 Q 70 695 78 695 L 427 695 Q 435 695 435 703 L 435 733 L 70 733 Z" fill="#1E3A8A" />
+<text x="84" y="714.0" class="tbl-hdr">user_settings</text>
+<rect x="80" y="737.5" width="26" height="17" rx="4" fill="#FEF3C7" />
+<text x="93.0" y="746.0" class="badge-text" style="fill:#92400E">PK</text>
+<text x="112" y="746.0" class="col-pk">id</text>
+<text x="423" y="746.0" class="col-type">TEXT</text>
+<rect x="71" y="759" width="363" height="26" fill="#F8FAFC" />
+<line x1="71" y1="759" x2="434" y2="759" stroke="#F1F5F9" stroke-width="1" />
+<rect x="80" y="763.5" width="38" height="17" rx="4" fill="#DBEAFE" />
+<text x="99.0" y="772.0" class="badge-text" style="fill:#1E40AF">FK,UQ</text>
+<text x="124" y="772.0" class="col-name">user_id</text>
+<text x="423" y="772.0" class="col-type">TEXT</text>
+<line x1="71" y1="785" x2="434" y2="785" stroke="#F1F5F9" stroke-width="1" />
+<text x="114" y="798.0" class="col-name">theme</text>
+<text x="423" y="798.0" class="col-type">TEXT</text>
+<rect x="71" y="811" width="363" height="26" fill="#F8FAFC" />
+<line x1="71" y1="811" x2="434" y2="811" stroke="#F1F5F9" stroke-width="1" />
+<text x="114" y="824.0" class="col-name">notifications</text>
+<text x="423" y="824.0" class="col-type">INTEGER</text>
+<line x1="71" y1="837" x2="434" y2="837" stroke="#F1F5F9" stroke-width="1" />
+<text x="114" y="850.0" class="col-name">units</text>
+<text x="423" y="850.0" class="col-type">TEXT</text>
+<rect x="71" y="863" width="363" height="26" fill="#F8FAFC" />
+<line x1="71" y1="863" x2="434" y2="863" stroke="#F1F5F9" stroke-width="1" />
+<text x="114" y="876.0" class="col-name">language</text>
+<text x="423" y="876.0" class="col-type">TEXT</text>
+<line x1="71" y1="889" x2="434" y2="889" stroke="#F1F5F9" stroke-width="1" />
+<text x="114" y="902.0" class="col-name">timezone</text>
+<text x="423" y="902.0" class="col-type">TEXT</text>
+<rect x="70" y="960" width="365" height="150" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" filter="url(#cardShadow)" />
+<path d="M 70 968 Q 70 960 78 960 L 427 960 Q 435 960 435 968 L 435 998 L 70 998 Z" fill="#1E3A8A" />
+<text x="84" y="979.0" class="tbl-hdr">dietary_preferences</text>
+<rect x="80" y="1002.5" width="26" height="17" rx="4" fill="#FEF3C7" />
+<text x="93.0" y="1011.0" class="badge-text" style="fill:#92400E">PK</text>
+<text x="112" y="1011.0" class="col-pk">id</text>
+<text x="423" y="1011.0" class="col-type">TEXT</text>
+<rect x="71" y="1024" width="363" height="26" fill="#F8FAFC" />
+<line x1="71" y1="1024" x2="434" y2="1024" stroke="#F1F5F9" stroke-width="1" />
+<rect x="80" y="1028.5" width="26" height="17" rx="4" fill="#DBEAFE" />
+<text x="93.0" y="1037.0" class="badge-text" style="fill:#1E40AF">FK</text>
+<text x="112" y="1037.0" class="col-name">user_id</text>
+<text x="423" y="1037.0" class="col-type">TEXT</text>
+<line x1="71" y1="1050" x2="434" y2="1050" stroke="#F1F5F9" stroke-width="1" />
+<text x="114" y="1063.0" class="col-name">preference</text>
+<text x="423" y="1063.0" class="col-type">TEXT</text>
+<rect x="71" y="1076" width="363" height="26" fill="#F8FAFC" />
+<line x1="71" y1="1076" x2="434" y2="1076" stroke="#F1F5F9" stroke-width="1" />
+<text x="114" y="1089.0" class="col-name">created_at</text>
+<text x="423" y="1089.0" class="col-type">DATETIME</text>
+<rect x="70" y="1150" width="365" height="176" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" filter="url(#cardShadow)" />
+<path d="M 70 1158 Q 70 1150 78 1150 L 427 1150 Q 435 1150 435 1158 L 435 1188 L 70 1188 Z" fill="#1E3A8A" />
+<text x="84" y="1169.0" class="tbl-hdr">allergens</text>
+<rect x="80" y="1192.5" width="26" height="17" rx="4" fill="#FEF3C7" />
+<text x="93.0" y="1201.0" class="badge-text" style="fill:#92400E">PK</text>
+<text x="112" y="1201.0" class="col-pk">id</text>
+<text x="423" y="1201.0" class="col-type">TEXT</text>
+<rect x="71" y="1214" width="363" height="26" fill="#F8FAFC" />
+<line x1="71" y1="1214" x2="434" y2="1214" stroke="#F1F5F9" stroke-width="1" />
+<rect x="80" y="1218.5" width="26" height="17" rx="4" fill="#DBEAFE" />
+<text x="93.0" y="1227.0" class="badge-text" style="fill:#1E40AF">FK</text>
+<text x="112" y="1227.0" class="col-name">user_id</text>
+<text x="423" y="1227.0" class="col-type">TEXT</text>
+<line x1="71" y1="1240" x2="434" y2="1240" stroke="#F1F5F9" stroke-width="1" />
+<text x="114" y="1253.0" class="col-name">allergen</text>
+<text x="423" y="1253.0" class="col-type">TEXT</text>
+<rect x="71" y="1266" width="363" height="26" fill="#F8FAFC" />
+<line x1="71" y1="1266" x2="434" y2="1266" stroke="#F1F5F9" stroke-width="1" />
+<text x="114" y="1279.0" class="col-name">severity</text>
+<text x="423" y="1279.0" class="col-type">TEXT</text>
+<line x1="71" y1="1292" x2="434" y2="1292" stroke="#F1F5F9" stroke-width="1" />
+<text x="114" y="1305.0" class="col-name">created_at</text>
+<text x="423" y="1305.0" class="col-type">DATETIME</text>
+<rect x="640" y="140" width="350" height="202" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" filter="url(#cardShadow)" />
+<path d="M 640 148 Q 640 140 648 140 L 982 140 Q 990 140 990 148 L 990 178 L 640 178 Z" fill="#0F172A" />
+<text x="654" y="159.0" class="tbl-hdr">users</text>
+<rect x="650" y="182.5" width="26" height="17" rx="4" fill="#FEF3C7" />
+<text x="663.0" y="191.0" class="badge-text" style="fill:#92400E">PK</text>
+<text x="682" y="191.0" class="col-pk">id</text>
+<text x="978" y="191.0" class="col-type">TEXT</text>
+<rect x="641" y="204" width="348" height="26" fill="#F8FAFC" />
+<line x1="641" y1="204" x2="989" y2="204" stroke="#F1F5F9" stroke-width="1" />
+<rect x="650" y="208.5" width="26" height="17" rx="4" fill="#EDE9FE" />
+<text x="663.0" y="217.0" class="badge-text" style="fill:#5B21B6">UQ</text>
+<text x="682" y="217.0" class="col-name">email</text>
+<text x="978" y="217.0" class="col-type">TEXT</text>
+<line x1="641" y1="230" x2="989" y2="230" stroke="#F1F5F9" stroke-width="1" />
+<text x="684" y="243.0" class="col-name">password_hash</text>
+<text x="978" y="243.0" class="col-type">TEXT</text>
+<rect x="641" y="256" width="348" height="26" fill="#F8FAFC" />
+<line x1="641" y1="256" x2="989" y2="256" stroke="#F1F5F9" stroke-width="1" />
+<text x="684" y="269.0" class="col-name">name</text>
+<text x="978" y="269.0" class="col-type">TEXT</text>
+<line x1="641" y1="282" x2="989" y2="282" stroke="#F1F5F9" stroke-width="1" />
+<text x="684" y="295.0" class="col-name">created_at</text>
+<text x="978" y="295.0" class="col-type">DATETIME</text>
+<rect x="641" y="308" width="348" height="26" fill="#F8FAFC" />
+<line x1="641" y1="308" x2="989" y2="308" stroke="#F1F5F9" stroke-width="1" />
+<text x="684" y="321.0" class="col-name">updated_at</text>
+<text x="978" y="321.0" class="col-type">DATETIME</text>
+<rect x="640" y="385" width="350" height="254" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" filter="url(#cardShadow)" />
+<path d="M 640 393 Q 640 385 648 385 L 982 385 Q 990 385 990 393 L 990 423 L 640 423 Z" fill="#065F46" />
+<text x="654" y="404.0" class="tbl-hdr">nutrition_records</text>
+<rect x="650" y="427.5" width="26" height="17" rx="4" fill="#FEF3C7" />
+<text x="663.0" y="436.0" class="badge-text" style="fill:#92400E">PK</text>
+<text x="682" y="436.0" class="col-pk">id</text>
+<text x="978" y="436.0" class="col-type">TEXT</text>
+<rect x="641" y="449" width="348" height="26" fill="#F8FAFC" />
+<line x1="641" y1="449" x2="989" y2="449" stroke="#F1F5F9" stroke-width="1" />
+<rect x="650" y="453.5" width="26" height="17" rx="4" fill="#DBEAFE" />
+<text x="663.0" y="462.0" class="badge-text" style="fill:#1E40AF">FK</text>
+<text x="682" y="462.0" class="col-name">user_id</text>
+<text x="978" y="462.0" class="col-type">TEXT</text>
+<line x1="641" y1="475" x2="989" y2="475" stroke="#F1F5F9" stroke-width="1" />
+<rect x="650" y="479.5" width="26" height="17" rx="4" fill="#EDE9FE" />
+<text x="663.0" y="488.0" class="badge-text" style="fill:#5B21B6">UQ</text>
+<text x="682" y="488.0" class="col-name">record_date</text>
+<text x="978" y="488.0" class="col-type">DATE</text>
+<rect x="641" y="501" width="348" height="26" fill="#F8FAFC" />
+<line x1="641" y1="501" x2="989" y2="501" stroke="#F1F5F9" stroke-width="1" />
+<text x="684" y="514.0" class="col-name">total_calories</text>
+<text x="978" y="514.0" class="col-type">REAL</text>
+<line x1="641" y1="527" x2="989" y2="527" stroke="#F1F5F9" stroke-width="1" />
+<text x="684" y="540.0" class="col-name">total_protein_g</text>
+<text x="978" y="540.0" class="col-type">REAL</text>
+<rect x="641" y="553" width="348" height="26" fill="#F8FAFC" />
+<line x1="641" y1="553" x2="989" y2="553" stroke="#F1F5F9" stroke-width="1" />
+<text x="684" y="566.0" class="col-name">total_carbs_g</text>
+<text x="978" y="566.0" class="col-type">REAL</text>
+<line x1="641" y1="579" x2="989" y2="579" stroke="#F1F5F9" stroke-width="1" />
+<text x="684" y="592.0" class="col-name">total_fat_g</text>
+<text x="978" y="592.0" class="col-type">REAL</text>
+<rect x="641" y="605" width="348" height="26" fill="#F8FAFC" />
+<line x1="641" y1="605" x2="989" y2="605" stroke="#F1F5F9" stroke-width="1" />
+<text x="684" y="618.0" class="col-name">total_fiber_g</text>
+<text x="978" y="618.0" class="col-type">REAL</text>
+<rect x="640" y="675" width="350" height="176" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" filter="url(#cardShadow)" />
+<path d="M 640 683 Q 640 675 648 675 L 982 675 Q 990 675 990 683 L 990 713 L 640 713 Z" fill="#065F46" />
+<text x="654" y="694.0" class="tbl-hdr">hydration_records</text>
+<rect x="650" y="717.5" width="26" height="17" rx="4" fill="#FEF3C7" />
+<text x="663.0" y="726.0" class="badge-text" style="fill:#92400E">PK</text>
+<text x="682" y="726.0" class="col-pk">id</text>
+<text x="978" y="726.0" class="col-type">TEXT</text>
+<rect x="641" y="739" width="348" height="26" fill="#F8FAFC" />
+<line x1="641" y1="739" x2="989" y2="739" stroke="#F1F5F9" stroke-width="1" />
+<rect x="650" y="743.5" width="26" height="17" rx="4" fill="#DBEAFE" />
+<text x="663.0" y="752.0" class="badge-text" style="fill:#1E40AF">FK</text>
+<text x="682" y="752.0" class="col-name">user_id</text>
+<text x="978" y="752.0" class="col-type">TEXT</text>
+<line x1="641" y1="765" x2="989" y2="765" stroke="#F1F5F9" stroke-width="1" />
+<text x="684" y="778.0" class="col-name">amount_ml</text>
+<text x="978" y="778.0" class="col-type">INTEGER</text>
+<rect x="641" y="791" width="348" height="26" fill="#F8FAFC" />
+<line x1="641" y1="791" x2="989" y2="791" stroke="#F1F5F9" stroke-width="1" />
+<text x="684" y="804.0" class="col-name">record_date</text>
+<text x="978" y="804.0" class="col-type">DATE</text>
+<line x1="641" y1="817" x2="989" y2="817" stroke="#F1F5F9" stroke-width="1" />
+<text x="684" y="830.0" class="col-name">record_time</text>
+<text x="978" y="830.0" class="col-type">TIME</text>
+<rect x="640" y="890" width="350" height="254" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" filter="url(#cardShadow)" />
+<path d="M 640 898 Q 640 890 648 890 L 982 890 Q 990 890 990 898 L 990 928 L 640 928 Z" fill="#065F46" />
+<text x="654" y="909.0" class="tbl-hdr">fasting_sessions</text>
+<rect x="650" y="932.5" width="26" height="17" rx="4" fill="#FEF3C7" />
+<text x="663.0" y="941.0" class="badge-text" style="fill:#92400E">PK</text>
+<text x="682" y="941.0" class="col-pk">id</text>
+<text x="978" y="941.0" class="col-type">TEXT</text>
+<rect x="641" y="954" width="348" height="26" fill="#F8FAFC" />
+<line x1="641" y1="954" x2="989" y2="954" stroke="#F1F5F9" stroke-width="1" />
+<rect x="650" y="958.5" width="26" height="17" rx="4" fill="#DBEAFE" />
+<text x="663.0" y="967.0" class="badge-text" style="fill:#1E40AF">FK</text>
+<text x="682" y="967.0" class="col-name">user_id</text>
+<text x="978" y="967.0" class="col-type">TEXT</text>
+<line x1="641" y1="980" x2="989" y2="980" stroke="#F1F5F9" stroke-width="1" />
+<text x="684" y="993.0" class="col-name">schedule_type</text>
+<text x="978" y="993.0" class="col-type">TEXT</text>
+<rect x="641" y="1006" width="348" height="26" fill="#F8FAFC" />
+<line x1="641" y1="1006" x2="989" y2="1006" stroke="#F1F5F9" stroke-width="1" />
+<text x="684" y="1019.0" class="col-name">start_time</text>
+<text x="978" y="1019.0" class="col-type">DATETIME</text>
+<line x1="641" y1="1032" x2="989" y2="1032" stroke="#F1F5F9" stroke-width="1" />
+<text x="684" y="1045.0" class="col-name">end_time</text>
+<text x="978" y="1045.0" class="col-type">DATETIME</text>
+<rect x="641" y="1058" width="348" height="26" fill="#F8FAFC" />
+<line x1="641" y1="1058" x2="989" y2="1058" stroke="#F1F5F9" stroke-width="1" />
+<text x="684" y="1071.0" class="col-name">target_hours</text>
+<text x="978" y="1071.0" class="col-type">REAL</text>
+<line x1="641" y1="1084" x2="989" y2="1084" stroke="#F1F5F9" stroke-width="1" />
+<text x="684" y="1097.0" class="col-name">actual_hours</text>
+<text x="978" y="1097.0" class="col-type">REAL</text>
+<rect x="641" y="1110" width="348" height="26" fill="#F8FAFC" />
+<line x1="641" y1="1110" x2="989" y2="1110" stroke="#F1F5F9" stroke-width="1" />
+<text x="684" y="1123.0" class="col-name">status</text>
+<text x="978" y="1123.0" class="col-type">TEXT</text>
+<rect x="640" y="1180" width="350" height="176" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" filter="url(#cardShadow)" />
+<path d="M 640 1188 Q 640 1180 648 1180 L 982 1180 Q 990 1180 990 1188 L 990 1218 L 640 1218 Z" fill="#065F46" />
+<text x="654" y="1199.0" class="tbl-hdr">weight_records</text>
+<rect x="650" y="1222.5" width="26" height="17" rx="4" fill="#FEF3C7" />
+<text x="663.0" y="1231.0" class="badge-text" style="fill:#92400E">PK</text>
+<text x="682" y="1231.0" class="col-pk">id</text>
+<text x="978" y="1231.0" class="col-type">TEXT</text>
+<rect x="641" y="1244" width="348" height="26" fill="#F8FAFC" />
+<line x1="641" y1="1244" x2="989" y2="1244" stroke="#F1F5F9" stroke-width="1" />
+<rect x="650" y="1248.5" width="26" height="17" rx="4" fill="#DBEAFE" />
+<text x="663.0" y="1257.0" class="badge-text" style="fill:#1E40AF">FK</text>
+<text x="682" y="1257.0" class="col-name">user_id</text>
+<text x="978" y="1257.0" class="col-type">TEXT</text>
+<line x1="641" y1="1270" x2="989" y2="1270" stroke="#F1F5F9" stroke-width="1" />
+<text x="684" y="1283.0" class="col-name">weight_kg</text>
+<text x="978" y="1283.0" class="col-type">REAL</text>
+<rect x="641" y="1296" width="348" height="26" fill="#F8FAFC" />
+<line x1="641" y1="1296" x2="989" y2="1296" stroke="#F1F5F9" stroke-width="1" />
+<text x="684" y="1309.0" class="col-name">record_date</text>
+<text x="978" y="1309.0" class="col-type">DATE</text>
+<line x1="641" y1="1322" x2="989" y2="1322" stroke="#F1F5F9" stroke-width="1" />
+<text x="684" y="1335.0" class="col-name">notes</text>
+<text x="978" y="1335.0" class="col-type">TEXT</text>
+<rect x="1270" y="140" width="365" height="228" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" filter="url(#cardShadow)" />
+<path d="M 1270 148 Q 1270 140 1278 140 L 1627 140 Q 1635 140 1635 148 L 1635 178 L 1270 178 Z" fill="#92400E" />
+<text x="1284" y="159.0" class="tbl-hdr">meals</text>
+<rect x="1280" y="182.5" width="26" height="17" rx="4" fill="#FEF3C7" />
+<text x="1293.0" y="191.0" class="badge-text" style="fill:#92400E">PK</text>
+<text x="1312" y="191.0" class="col-pk">id</text>
+<text x="1623" y="191.0" class="col-type">TEXT</text>
+<rect x="1271" y="204" width="363" height="26" fill="#F8FAFC" />
+<line x1="1271" y1="204" x2="1634" y2="204" stroke="#F1F5F9" stroke-width="1" />
+<rect x="1280" y="208.5" width="26" height="17" rx="4" fill="#DBEAFE" />
+<text x="1293.0" y="217.0" class="badge-text" style="fill:#1E40AF">FK</text>
+<text x="1312" y="217.0" class="col-name">user_id</text>
+<text x="1623" y="217.0" class="col-type">TEXT</text>
+<line x1="1271" y1="230" x2="1634" y2="230" stroke="#F1F5F9" stroke-width="1" />
+<text x="1314" y="243.0" class="col-name">meal_type</text>
+<text x="1623" y="243.0" class="col-type">TEXT</text>
+<rect x="1271" y="256" width="363" height="26" fill="#F8FAFC" />
+<line x1="1271" y1="256" x2="1634" y2="256" stroke="#F1F5F9" stroke-width="1" />
+<text x="1314" y="269.0" class="col-name">meal_date</text>
+<text x="1623" y="269.0" class="col-type">DATE</text>
+<line x1="1271" y1="282" x2="1634" y2="282" stroke="#F1F5F9" stroke-width="1" />
+<text x="1314" y="295.0" class="col-name">notes</text>
+<text x="1623" y="295.0" class="col-type">TEXT</text>
+<rect x="1271" y="308" width="363" height="26" fill="#F8FAFC" />
+<line x1="1271" y1="308" x2="1634" y2="308" stroke="#F1F5F9" stroke-width="1" />
+<text x="1314" y="321.0" class="col-name">image_url</text>
+<text x="1623" y="321.0" class="col-type">TEXT</text>
+<line x1="1271" y1="334" x2="1634" y2="334" stroke="#F1F5F9" stroke-width="1" />
+<text x="1314" y="347.0" class="col-name">source</text>
+<text x="1623" y="347.0" class="col-type">TEXT</text>
+<rect x="1270" y="465" width="365" height="384" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" filter="url(#cardShadow)" />
+<path d="M 1270 473 Q 1270 465 1278 465 L 1627 465 Q 1635 465 1635 473 L 1635 503 L 1270 503 Z" fill="#92400E" />
+<text x="1284" y="484.0" class="tbl-hdr">recipes</text>
+<rect x="1280" y="507.5" width="26" height="17" rx="4" fill="#FEF3C7" />
+<text x="1293.0" y="516.0" class="badge-text" style="fill:#92400E">PK</text>
+<text x="1312" y="516.0" class="col-pk">id</text>
+<text x="1623" y="516.0" class="col-type">TEXT</text>
+<rect x="1271" y="529" width="363" height="26" fill="#F8FAFC" />
+<line x1="1271" y1="529" x2="1634" y2="529" stroke="#F1F5F9" stroke-width="1" />
+<rect x="1280" y="533.5" width="26" height="17" rx="4" fill="#DBEAFE" />
+<text x="1293.0" y="542.0" class="badge-text" style="fill:#1E40AF">FK</text>
+<text x="1312" y="542.0" class="col-name">user_id</text>
+<text x="1623" y="542.0" class="col-type">TEXT</text>
+<line x1="1271" y1="555" x2="1634" y2="555" stroke="#F1F5F9" stroke-width="1" />
+<text x="1314" y="568.0" class="col-name">name</text>
+<text x="1623" y="568.0" class="col-type">TEXT</text>
+<rect x="1271" y="581" width="363" height="26" fill="#F8FAFC" />
+<line x1="1271" y1="581" x2="1634" y2="581" stroke="#F1F5F9" stroke-width="1" />
+<text x="1314" y="594.0" class="col-name">prep_time_min</text>
+<text x="1623" y="594.0" class="col-type">INTEGER</text>
+<line x1="1271" y1="607" x2="1634" y2="607" stroke="#F1F5F9" stroke-width="1" />
+<text x="1314" y="620.0" class="col-name">cook_time_min</text>
+<text x="1623" y="620.0" class="col-type">INTEGER</text>
+<rect x="1271" y="633" width="363" height="26" fill="#F8FAFC" />
+<line x1="1271" y1="633" x2="1634" y2="633" stroke="#F1F5F9" stroke-width="1" />
+<text x="1314" y="646.0" class="col-name">servings</text>
+<text x="1623" y="646.0" class="col-type">INTEGER</text>
+<line x1="1271" y1="659" x2="1634" y2="659" stroke="#F1F5F9" stroke-width="1" />
+<text x="1314" y="672.0" class="col-name">total_calories</text>
+<text x="1623" y="672.0" class="col-type">REAL</text>
+<rect x="1271" y="685" width="363" height="26" fill="#F8FAFC" />
+<line x1="1271" y1="685" x2="1634" y2="685" stroke="#F1F5F9" stroke-width="1" />
+<text x="1314" y="698.0" class="col-name">total_protein_g</text>
+<text x="1623" y="698.0" class="col-type">REAL</text>
+<line x1="1271" y1="711" x2="1634" y2="711" stroke="#F1F5F9" stroke-width="1" />
+<text x="1314" y="724.0" class="col-name">total_carbs_g</text>
+<text x="1623" y="724.0" class="col-type">REAL</text>
+<rect x="1271" y="737" width="363" height="26" fill="#F8FAFC" />
+<line x1="1271" y1="737" x2="1634" y2="737" stroke="#F1F5F9" stroke-width="1" />
+<text x="1314" y="750.0" class="col-name">total_fat_g</text>
+<text x="1623" y="750.0" class="col-type">REAL</text>
+<line x1="1271" y1="763" x2="1634" y2="763" stroke="#F1F5F9" stroke-width="1" />
+<text x="1314" y="776.0" class="col-name">category</text>
+<text x="1623" y="776.0" class="col-type">TEXT</text>
+<rect x="1271" y="789" width="363" height="26" fill="#F8FAFC" />
+<line x1="1271" y1="789" x2="1634" y2="789" stroke="#F1F5F9" stroke-width="1" />
+<text x="1314" y="802.0" class="col-name">dietary_tags</text>
+<text x="1623" y="802.0" class="col-type">TEXT</text>
+<line x1="1271" y1="815" x2="1634" y2="815" stroke="#F1F5F9" stroke-width="1" />
+<text x="1314" y="828.0" class="col-name">is_public</text>
+<text x="1623" y="828.0" class="col-type">INTEGER</text>
+<rect x="1270" y="965" width="365" height="150" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" filter="url(#cardShadow)" />
+<path d="M 1270 973 Q 1270 965 1278 965 L 1627 965 Q 1635 965 1635 973 L 1635 1003 L 1270 1003 Z" fill="#92400E" />
+<text x="1284" y="984.0" class="tbl-hdr">saved_recipes</text>
+<rect x="1280" y="1007.5" width="26" height="17" rx="4" fill="#FEF3C7" />
+<text x="1293.0" y="1016.0" class="badge-text" style="fill:#92400E">PK</text>
+<text x="1312" y="1016.0" class="col-pk">id</text>
+<text x="1623" y="1016.0" class="col-type">TEXT</text>
+<rect x="1271" y="1029" width="363" height="26" fill="#F8FAFC" />
+<line x1="1271" y1="1029" x2="1634" y2="1029" stroke="#F1F5F9" stroke-width="1" />
+<rect x="1280" y="1033.5" width="26" height="17" rx="4" fill="#DBEAFE" />
+<text x="1293.0" y="1042.0" class="badge-text" style="fill:#1E40AF">FK</text>
+<text x="1312" y="1042.0" class="col-name">user_id</text>
+<text x="1623" y="1042.0" class="col-type">TEXT</text>
+<line x1="1271" y1="1055" x2="1634" y2="1055" stroke="#F1F5F9" stroke-width="1" />
+<rect x="1280" y="1059.5" width="26" height="17" rx="4" fill="#DBEAFE" />
+<text x="1293.0" y="1068.0" class="badge-text" style="fill:#1E40AF">FK</text>
+<text x="1312" y="1068.0" class="col-name">recipe_id</text>
+<text x="1623" y="1068.0" class="col-type">TEXT</text>
+<rect x="1271" y="1081" width="363" height="26" fill="#F8FAFC" />
+<line x1="1271" y1="1081" x2="1634" y2="1081" stroke="#F1F5F9" stroke-width="1" />
+<text x="1314" y="1094.0" class="col-name">created_at</text>
+<text x="1623" y="1094.0" class="col-type">DATETIME</text>
+<rect x="1890" y="140" width="375" height="332" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" filter="url(#cardShadow)" />
+<path d="M 1890 148 Q 1890 140 1898 140 L 2257 140 Q 2265 140 2265 148 L 2265 178 L 1890 178 Z" fill="#92400E" />
+<text x="1904" y="159.0" class="tbl-hdr">meal_items</text>
+<rect x="1900" y="182.5" width="26" height="17" rx="4" fill="#FEF3C7" />
+<text x="1913.0" y="191.0" class="badge-text" style="fill:#92400E">PK</text>
+<text x="1932" y="191.0" class="col-pk">id</text>
+<text x="2253" y="191.0" class="col-type">TEXT</text>
+<rect x="1891" y="204" width="373" height="26" fill="#F8FAFC" />
+<line x1="1891" y1="204" x2="2264" y2="204" stroke="#F1F5F9" stroke-width="1" />
+<rect x="1900" y="208.5" width="26" height="17" rx="4" fill="#DBEAFE" />
+<text x="1913.0" y="217.0" class="badge-text" style="fill:#1E40AF">FK</text>
+<text x="1932" y="217.0" class="col-name">meal_id</text>
+<text x="2253" y="217.0" class="col-type">TEXT</text>
+<line x1="1891" y1="230" x2="2264" y2="230" stroke="#F1F5F9" stroke-width="1" />
+<rect x="1900" y="234.5" width="26" height="17" rx="4" fill="#DBEAFE" />
+<text x="1913.0" y="243.0" class="badge-text" style="fill:#1E40AF">FK</text>
+<text x="1932" y="243.0" class="col-name">food_item_id</text>
+<text x="2253" y="243.0" class="col-type">TEXT</text>
+<rect x="1891" y="256" width="373" height="26" fill="#F8FAFC" />
+<line x1="1891" y1="256" x2="2264" y2="256" stroke="#F1F5F9" stroke-width="1" />
+<text x="1934" y="269.0" class="col-name">food_name</text>
+<text x="2253" y="269.0" class="col-type">TEXT</text>
+<line x1="1891" y1="282" x2="2264" y2="282" stroke="#F1F5F9" stroke-width="1" />
+<text x="1934" y="295.0" class="col-name">quantity</text>
+<text x="2253" y="295.0" class="col-type">REAL</text>
+<rect x="1891" y="308" width="373" height="26" fill="#F8FAFC" />
+<line x1="1891" y1="308" x2="2264" y2="308" stroke="#F1F5F9" stroke-width="1" />
+<text x="1934" y="321.0" class="col-name">serving_size</text>
+<text x="2253" y="321.0" class="col-type">TEXT</text>
+<line x1="1891" y1="334" x2="2264" y2="334" stroke="#F1F5F9" stroke-width="1" />
+<text x="1934" y="347.0" class="col-name">calories</text>
+<text x="2253" y="347.0" class="col-type">REAL</text>
+<rect x="1891" y="360" width="373" height="26" fill="#F8FAFC" />
+<line x1="1891" y1="360" x2="2264" y2="360" stroke="#F1F5F9" stroke-width="1" />
+<text x="1934" y="373.0" class="col-name">protein_g</text>
+<text x="2253" y="373.0" class="col-type">REAL</text>
+<line x1="1891" y1="386" x2="2264" y2="386" stroke="#F1F5F9" stroke-width="1" />
+<text x="1934" y="399.0" class="col-name">carbs_g</text>
+<text x="2253" y="399.0" class="col-type">REAL</text>
+<rect x="1891" y="412" width="373" height="26" fill="#F8FAFC" />
+<line x1="1891" y1="412" x2="2264" y2="412" stroke="#F1F5F9" stroke-width="1" />
+<text x="1934" y="425.0" class="col-name">fat_g</text>
+<text x="2253" y="425.0" class="col-type">REAL</text>
+<line x1="1891" y1="438" x2="2264" y2="438" stroke="#F1F5F9" stroke-width="1" />
+<text x="1934" y="451.0" class="col-name">fiber_g</text>
+<text x="2253" y="451.0" class="col-type">REAL</text>
+<rect x="1890" y="540" width="375" height="410" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" filter="url(#cardShadow)" />
+<path d="M 1890 548 Q 1890 540 1898 540 L 2257 540 Q 2265 540 2265 548 L 2265 578 L 1890 578 Z" fill="#0F172A" />
+<text x="1904" y="559.0" class="tbl-hdr">food_items</text>
+<rect x="1900" y="582.5" width="26" height="17" rx="4" fill="#FEF3C7" />
+<text x="1913.0" y="591.0" class="badge-text" style="fill:#92400E">PK</text>
+<text x="1932" y="591.0" class="col-pk">id</text>
+<text x="2253" y="591.0" class="col-type">TEXT</text>
+<rect x="1891" y="604" width="373" height="26" fill="#F8FAFC" />
+<line x1="1891" y1="604" x2="2264" y2="604" stroke="#F1F5F9" stroke-width="1" />
+<text x="1934" y="617.0" class="col-name">name</text>
+<text x="2253" y="617.0" class="col-type">TEXT</text>
+<line x1="1891" y1="630" x2="2264" y2="630" stroke="#F1F5F9" stroke-width="1" />
+<text x="1934" y="643.0" class="col-name">brand</text>
+<text x="2253" y="643.0" class="col-type">TEXT</text>
+<rect x="1891" y="656" width="373" height="26" fill="#F8FAFC" />
+<line x1="1891" y1="656" x2="2264" y2="656" stroke="#F1F5F9" stroke-width="1" />
+<text x="1934" y="669.0" class="col-name">barcode</text>
+<text x="2253" y="669.0" class="col-type">TEXT</text>
+<line x1="1891" y1="682" x2="2264" y2="682" stroke="#F1F5F9" stroke-width="1" />
+<text x="1934" y="695.0" class="col-name">calories</text>
+<text x="2253" y="695.0" class="col-type">REAL</text>
+<rect x="1891" y="708" width="373" height="26" fill="#F8FAFC" />
+<line x1="1891" y1="708" x2="2264" y2="708" stroke="#F1F5F9" stroke-width="1" />
+<text x="1934" y="721.0" class="col-name">protein_g</text>
+<text x="2253" y="721.0" class="col-type">REAL</text>
+<line x1="1891" y1="734" x2="2264" y2="734" stroke="#F1F5F9" stroke-width="1" />
+<text x="1934" y="747.0" class="col-name">carbs_g</text>
+<text x="2253" y="747.0" class="col-type">REAL</text>
+<rect x="1891" y="760" width="373" height="26" fill="#F8FAFC" />
+<line x1="1891" y1="760" x2="2264" y2="760" stroke="#F1F5F9" stroke-width="1" />
+<text x="1934" y="773.0" class="col-name">fat_g</text>
+<text x="2253" y="773.0" class="col-type">REAL</text>
+<line x1="1891" y1="786" x2="2264" y2="786" stroke="#F1F5F9" stroke-width="1" />
+<text x="1934" y="799.0" class="col-name">fiber_g</text>
+<text x="2253" y="799.0" class="col-type">REAL</text>
+<rect x="1891" y="812" width="373" height="26" fill="#F8FAFC" />
+<line x1="1891" y1="812" x2="2264" y2="812" stroke="#F1F5F9" stroke-width="1" />
+<text x="1934" y="825.0" class="col-name">sugar_g</text>
+<text x="2253" y="825.0" class="col-type">REAL</text>
+<line x1="1891" y1="838" x2="2264" y2="838" stroke="#F1F5F9" stroke-width="1" />
+<text x="1934" y="851.0" class="col-name">sodium_mg</text>
+<text x="2253" y="851.0" class="col-type">REAL</text>
+<rect x="1891" y="864" width="373" height="26" fill="#F8FAFC" />
+<line x1="1891" y1="864" x2="2264" y2="864" stroke="#F1F5F9" stroke-width="1" />
+<text x="1934" y="877.0" class="col-name">serving_size</text>
+<text x="2253" y="877.0" class="col-type">TEXT</text>
+<line x1="1891" y1="890" x2="2264" y2="890" stroke="#F1F5F9" stroke-width="1" />
+<text x="1934" y="903.0" class="col-name">serving_weight_g</text>
+<text x="2253" y="903.0" class="col-type">REAL</text>
+<rect x="1891" y="916" width="373" height="26" fill="#F8FAFC" />
+<line x1="1891" y1="916" x2="2264" y2="916" stroke="#F1F5F9" stroke-width="1" />
+<text x="1934" y="929.0" class="col-name">category</text>
+<text x="2253" y="929.0" class="col-type">TEXT</text>
+<rect x="1890" y="1005" width="375" height="306" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" filter="url(#cardShadow)" />
+<path d="M 1890 1013 Q 1890 1005 1898 1005 L 2257 1005 Q 2265 1005 2265 1013 L 2265 1043 L 1890 1043 Z" fill="#92400E" />
+<text x="1904" y="1024.0" class="tbl-hdr">recipe_ingredients</text>
+<rect x="1900" y="1047.5" width="26" height="17" rx="4" fill="#FEF3C7" />
+<text x="1913.0" y="1056.0" class="badge-text" style="fill:#92400E">PK</text>
+<text x="1932" y="1056.0" class="col-pk">id</text>
+<text x="2253" y="1056.0" class="col-type">TEXT</text>
+<rect x="1891" y="1069" width="373" height="26" fill="#F8FAFC" />
+<line x1="1891" y1="1069" x2="2264" y2="1069" stroke="#F1F5F9" stroke-width="1" />
+<rect x="1900" y="1073.5" width="26" height="17" rx="4" fill="#DBEAFE" />
+<text x="1913.0" y="1082.0" class="badge-text" style="fill:#1E40AF">FK</text>
+<text x="1932" y="1082.0" class="col-name">recipe_id</text>
+<text x="2253" y="1082.0" class="col-type">TEXT</text>
+<line x1="1891" y1="1095" x2="2264" y2="1095" stroke="#F1F5F9" stroke-width="1" />
+<rect x="1900" y="1099.5" width="26" height="17" rx="4" fill="#DBEAFE" />
+<text x="1913.0" y="1108.0" class="badge-text" style="fill:#1E40AF">FK</text>
+<text x="1932" y="1108.0" class="col-name">food_item_id</text>
+<text x="2253" y="1108.0" class="col-type">TEXT</text>
+<rect x="1891" y="1121" width="373" height="26" fill="#F8FAFC" />
+<line x1="1891" y1="1121" x2="2264" y2="1121" stroke="#F1F5F9" stroke-width="1" />
+<text x="1934" y="1134.0" class="col-name">ingredient_name</text>
+<text x="2253" y="1134.0" class="col-type">TEXT</text>
+<line x1="1891" y1="1147" x2="2264" y2="1147" stroke="#F1F5F9" stroke-width="1" />
+<text x="1934" y="1160.0" class="col-name">quantity</text>
+<text x="2253" y="1160.0" class="col-type">REAL</text>
+<rect x="1891" y="1173" width="373" height="26" fill="#F8FAFC" />
+<line x1="1891" y1="1173" x2="2264" y2="1173" stroke="#F1F5F9" stroke-width="1" />
+<text x="1934" y="1186.0" class="col-name">unit</text>
+<text x="2253" y="1186.0" class="col-type">TEXT</text>
+<line x1="1891" y1="1199" x2="2264" y2="1199" stroke="#F1F5F9" stroke-width="1" />
+<text x="1934" y="1212.0" class="col-name">calories</text>
+<text x="2253" y="1212.0" class="col-type">REAL</text>
+<rect x="1891" y="1225" width="373" height="26" fill="#F8FAFC" />
+<line x1="1891" y1="1225" x2="2264" y2="1225" stroke="#F1F5F9" stroke-width="1" />
+<text x="1934" y="1238.0" class="col-name">protein_g</text>
+<text x="2253" y="1238.0" class="col-type">REAL</text>
+<line x1="1891" y1="1251" x2="2264" y2="1251" stroke="#F1F5F9" stroke-width="1" />
+<text x="1934" y="1264.0" class="col-name">carbs_g</text>
+<text x="2253" y="1264.0" class="col-type">REAL</text>
+<rect x="1891" y="1277" width="373" height="26" fill="#F8FAFC" />
+<line x1="1891" y1="1277" x2="2264" y2="1277" stroke="#F1F5F9" stroke-width="1" />
+<text x="1934" y="1290.0" class="col-name">fat_g</text>
+<text x="2253" y="1290.0" class="col-type">REAL</text>
+<!-- FK -> PK Exact Arrows -->
+<path d="M 435.0 217.0 L 586.0 217.0 Q 595.0 217.0 595.0 208.0 L 595.0 192.0 Q 595.0 183.0 604.0 183.0 L 638.0 183.0" fill="none" stroke="#2563EB" stroke-width="2.0" />
+<circle cx="435.0" cy="217.0" r="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="2" />
+<polygon points="640.0,183.0 629.0,178.0 631.0,183.0 629.0,188.0" fill="#2563EB" />
+<rect x="440.0" y="199.0" width="34" height="15" rx="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="1" />
+<text x="457.0" y="206.5" class="card-tag" style="fill:#2563EB">1:1</text>
+<path d="M 435.0 482.0 L 561.0 482.0 Q 570.0 482.0 570.0 473.0 L 570.0 196.0 Q 570.0 187.0 579.0 187.0 L 638.0 187.0" fill="none" stroke="#2563EB" stroke-width="2.0" />
+<circle cx="435.0" cy="482.0" r="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="2" />
+<polygon points="640.0,187.0 629.0,182.0 631.0,187.0 629.0,192.0" fill="#2563EB" />
+<rect x="440.0" y="464.0" width="34" height="15" rx="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="1" />
+<text x="457.0" y="471.5" class="card-tag" style="fill:#2563EB">1:1</text>
+<path d="M 435.0 772.0 L 536.0 772.0 Q 545.0 772.0 545.0 763.0 L 545.0 200.0 Q 545.0 191.0 554.0 191.0 L 638.0 191.0" fill="none" stroke="#2563EB" stroke-width="2.0" />
+<circle cx="435.0" cy="772.0" r="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="2" />
+<polygon points="640.0,191.0 629.0,186.0 631.0,191.0 629.0,196.0" fill="#2563EB" />
+<rect x="440.0" y="754.0" width="34" height="15" rx="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="1" />
+<text x="457.0" y="761.5" class="card-tag" style="fill:#2563EB">1:1</text>
+<path d="M 435.0 1037.0 L 511.0 1037.0 Q 520.0 1037.0 520.0 1028.0 L 520.0 204.0 Q 520.0 195.0 529.0 195.0 L 638.0 195.0" fill="none" stroke="#2563EB" stroke-width="2.0" />
+<circle cx="435.0" cy="1037.0" r="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="2" />
+<polygon points="640.0,195.0 629.0,190.0 631.0,195.0 629.0,200.0" fill="#2563EB" />
+<rect x="440.0" y="1019.0" width="34" height="15" rx="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="1" />
+<text x="457.0" y="1026.5" class="card-tag" style="fill:#2563EB">N:1</text>
+<path d="M 435.0 1227.0 L 486.0 1227.0 Q 495.0 1227.0 495.0 1218.0 L 495.0 208.0 Q 495.0 199.0 504.0 199.0 L 638.0 199.0" fill="none" stroke="#2563EB" stroke-width="2.0" />
+<circle cx="435.0" cy="1227.0" r="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="2" />
+<polygon points="640.0,199.0 629.0,194.0 631.0,199.0 629.0,204.0" fill="#2563EB" />
+<rect x="440.0" y="1209.0" width="34" height="15" rx="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="1" />
+<text x="457.0" y="1216.5" class="card-tag" style="fill:#2563EB">N:1</text>
+<path d="M 990.0 462.0 L 1011.0 462.0 Q 1020.0 462.0 1020.0 453.0 L 1020.0 204.0 Q 1020.0 195.0 1011.0 195.0 L 992.0 195.0" fill="none" stroke="#059669" stroke-width="2.0" />
+<circle cx="990.0" cy="462.0" r="4" fill="#FFFFFF" stroke="#059669" stroke-width="2" />
+<polygon points="990.0,195.0 1001.0,190.0 999.0,195.0 1001.0,200.0" fill="#059669" />
+<rect x="995.0" y="444.0" width="34" height="15" rx="4" fill="#FFFFFF" stroke="#059669" stroke-width="1" />
+<text x="1012.0" y="451.5" class="card-tag" style="fill:#059669">N:1</text>
+<path d="M 990.0 752.0 L 1033.0 752.0 Q 1042.0 752.0 1042.0 743.0 L 1042.0 206.0 Q 1042.0 197.0 1033.0 197.0 L 992.0 197.0" fill="none" stroke="#059669" stroke-width="2.0" />
+<circle cx="990.0" cy="752.0" r="4" fill="#FFFFFF" stroke="#059669" stroke-width="2" />
+<polygon points="990.0,197.0 1001.0,192.0 999.0,197.0 1001.0,202.0" fill="#059669" />
+<rect x="995.0" y="734.0" width="34" height="15" rx="4" fill="#FFFFFF" stroke="#059669" stroke-width="1" />
+<text x="1012.0" y="741.5" class="card-tag" style="fill:#059669">N:1</text>
+<path d="M 990.0 967.0 L 1055.0 967.0 Q 1064.0 967.0 1064.0 958.0 L 1064.0 208.0 Q 1064.0 199.0 1055.0 199.0 L 992.0 199.0" fill="none" stroke="#059669" stroke-width="2.0" />
+<circle cx="990.0" cy="967.0" r="4" fill="#FFFFFF" stroke="#059669" stroke-width="2" />
+<polygon points="990.0,199.0 1001.0,194.0 999.0,199.0 1001.0,204.0" fill="#059669" />
+<rect x="995.0" y="949.0" width="34" height="15" rx="4" fill="#FFFFFF" stroke="#059669" stroke-width="1" />
+<text x="1012.0" y="956.5" class="card-tag" style="fill:#059669">N:1</text>
+<path d="M 990.0 1257.0 L 1077.0 1257.0 Q 1086.0 1257.0 1086.0 1248.0 L 1086.0 210.0 Q 1086.0 201.0 1077.0 201.0 L 992.0 201.0" fill="none" stroke="#059669" stroke-width="2.0" />
+<circle cx="990.0" cy="1257.0" r="4" fill="#FFFFFF" stroke="#059669" stroke-width="2" />
+<polygon points="990.0,201.0 1001.0,196.0 999.0,201.0 1001.0,206.0" fill="#059669" />
+<rect x="995.0" y="1239.0" width="34" height="15" rx="4" fill="#FFFFFF" stroke="#059669" stroke-width="1" />
+<text x="1012.0" y="1246.5" class="card-tag" style="fill:#059669">N:1</text>
+<path d="M 1270.0 217.0 L 1144.0 217.0 Q 1135.0 217.0 1135.0 208.0 L 1135.0 192.0 Q 1135.0 183.0 1126.0 183.0 L 992.0 183.0" fill="none" stroke="#D97706" stroke-width="2.0" />
+<circle cx="1270.0" cy="217.0" r="4" fill="#FFFFFF" stroke="#D97706" stroke-width="2" />
+<polygon points="990.0,183.0 1001.0,178.0 999.0,183.0 1001.0,188.0" fill="#D97706" />
+<rect x="1231.0" y="199.0" width="34" height="15" rx="4" fill="#FFFFFF" stroke="#D97706" stroke-width="1" />
+<text x="1248.0" y="206.5" class="card-tag" style="fill:#D97706">N:1</text>
+<path d="M 1270.0 542.0 L 1169.0 542.0 Q 1160.0 542.0 1160.0 533.0 L 1160.0 196.0 Q 1160.0 187.0 1151.0 187.0 L 992.0 187.0" fill="none" stroke="#D97706" stroke-width="2.0" stroke-dasharray="6,4" />
+<circle cx="1270.0" cy="542.0" r="4" fill="#FFFFFF" stroke="#D97706" stroke-width="2" />
+<polygon points="990.0,187.0 1001.0,182.0 999.0,187.0 1001.0,192.0" fill="#D97706" />
+<rect x="1226.0" y="524.0" width="44" height="15" rx="4" fill="#FFFFFF" stroke="#D97706" stroke-width="1" />
+<text x="1248.0" y="531.5" class="card-tag" style="fill:#D97706">N:0..1</text>
+<path d="M 1270.0 1042.0 L 1194.0 1042.0 Q 1185.0 1042.0 1185.0 1033.0 L 1185.0 200.0 Q 1185.0 191.0 1176.0 191.0 L 992.0 191.0" fill="none" stroke="#D97706" stroke-width="2.0" />
+<circle cx="1270.0" cy="1042.0" r="4" fill="#FFFFFF" stroke="#D97706" stroke-width="2" />
+<polygon points="990.0,191.0 1001.0,186.0 999.0,191.0 1001.0,196.0" fill="#D97706" />
+<rect x="1231.0" y="1024.0" width="34" height="15" rx="4" fill="#FFFFFF" stroke="#D97706" stroke-width="1" />
+<text x="1248.0" y="1031.5" class="card-tag" style="fill:#D97706">N:1</text>
+<path d="M 1270.0 1068.0 L 1234.0 1068.0 Q 1225.0 1068.0 1225.0 1059.0 L 1225.0 525.0 Q 1225.0 516.0 1234.0 516.0 L 1268.0 516.0" fill="none" stroke="#7C3AED" stroke-width="2.0" />
+<circle cx="1270.0" cy="1068.0" r="4" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2" />
+<polygon points="1270.0,516.0 1259.0,511.0 1261.0,516.0 1259.0,521.0" fill="#7C3AED" />
+<rect x="1231.0" y="1050.0" width="34" height="15" rx="4" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1" />
+<text x="1248.0" y="1057.5" class="card-tag" style="fill:#7C3AED">N:1</text>
+<path d="M 1890.0 217.0 L 1754.0 217.0 Q 1745.0 217.0 1745.0 208.0 L 1745.0 200.0 Q 1745.0 191.0 1736.0 191.0 L 1637.0 191.0" fill="none" stroke="#DC2626" stroke-width="2.0" />
+<circle cx="1890.0" cy="217.0" r="4" fill="#FFFFFF" stroke="#DC2626" stroke-width="2" />
+<polygon points="1635.0,191.0 1646.0,186.0 1644.0,191.0 1646.0,196.0" fill="#DC2626" />
+<rect x="1851.0" y="199.0" width="34" height="15" rx="4" fill="#FFFFFF" stroke="#DC2626" stroke-width="1" />
+<text x="1868.0" y="206.5" class="card-tag" style="fill:#DC2626">N:1</text>
+<path d="M 1890.0 1082.0 L 1754.0 1082.0 Q 1745.0 1082.0 1745.0 1073.0 L 1745.0 525.0 Q 1745.0 516.0 1736.0 516.0 L 1637.0 516.0" fill="none" stroke="#DC2626" stroke-width="2.0" />
+<circle cx="1890.0" cy="1082.0" r="4" fill="#FFFFFF" stroke="#DC2626" stroke-width="2" />
+<polygon points="1635.0,516.0 1646.0,511.0 1644.0,516.0 1646.0,521.0" fill="#DC2626" />
+<rect x="1851.0" y="1064.0" width="34" height="15" rx="4" fill="#FFFFFF" stroke="#DC2626" stroke-width="1" />
+<text x="1868.0" y="1071.5" class="card-tag" style="fill:#DC2626">N:1</text>
+<path d="M 2265.0 243.0 L 2316.0 243.0 Q 2325.0 243.0 2325.0 252.0 L 2325.0 578.0 Q 2325.0 587.0 2316.0 587.0 L 2267.0 587.0" fill="none" stroke="#0D9488" stroke-width="2.0" stroke-dasharray="6,4" />
+<circle cx="2265.0" cy="243.0" r="4" fill="#FFFFFF" stroke="#0D9488" stroke-width="2" />
+<polygon points="2265.0,587.0 2276.0,582.0 2274.0,587.0 2276.0,592.0" fill="#0D9488" />
+<rect x="2265.0" y="225.0" width="44" height="15" rx="4" fill="#FFFFFF" stroke="#0D9488" stroke-width="1" />
+<text x="2287.0" y="232.5" class="card-tag" style="fill:#0D9488">N:0..1</text>
+<path d="M 2265.0 1108.0 L 2346.0 1108.0 Q 2355.0 1108.0 2355.0 1099.0 L 2355.0 604.0 Q 2355.0 595.0 2346.0 595.0 L 2267.0 595.0" fill="none" stroke="#0D9488" stroke-width="2.0" stroke-dasharray="6,4" />
+<circle cx="2265.0" cy="1108.0" r="4" fill="#FFFFFF" stroke="#0D9488" stroke-width="2" />
+<polygon points="2265.0,595.0 2276.0,590.0 2274.0,595.0 2276.0,600.0" fill="#0D9488" />
+<rect x="2265.0" y="1090.0" width="44" height="15" rx="4" fill="#FFFFFF" stroke="#0D9488" stroke-width="1" />
+<text x="2287.0" y="1097.5" class="card-tag" style="fill:#0D9488">N:0..1</text>
+<!-- Legend -->
+<rect x="1875" y="1300" width="555" height="122" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" filter="url(#cardShadow)" />
+<text x="1891" y="1324" class="legend-hdr">NOTATION &amp; ARROW LEGEND</text>
+<rect x="1891" y="1340" width="26" height="17" rx="4" fill="#FEF3C7" />
+<text x="1904" y="1348.5" class="badge-text" style="fill:#92400E">PK</text>
+<text x="1925" y="1348.5" class="legend-txt">Primary Key</text>
+<rect x="2035" y="1340" width="26" height="17" rx="4" fill="#DBEAFE" />
+<text x="2048" y="1348.5" class="badge-text" style="fill:#1E40AF">FK</text>
+<text x="2069" y="1348.5" class="legend-txt">Foreign Key</text>
+<rect x="2185" y="1340" width="26" height="17" rx="4" fill="#EDE9FE" />
+<text x="2198" y="1348.5" class="badge-text" style="fill:#5B21B6">UQ</text>
+<text x="2219" y="1348.5" class="legend-txt">Unique Constraint</text>
+<line x1="1891" y1="1386" x2="1943" y2="1386" stroke="#2563EB" stroke-width="2" />
+<circle cx="1891" cy="1386" r="3.5" fill="#FFFFFF" stroke="#2563EB" stroke-width="2" />
+<polygon points="1947,1386 1937,1381 1939,1386 1937,1391" fill="#2563EB" />
+<text x="1957" y="1386" class="legend-txt">Mandatory FK (CASCADE)</text>
+<line x1="2145" y1="1386" x2="2197" y2="1386" stroke="#0D9488" stroke-width="2" stroke-dasharray="6,4" />
+<circle cx="2145" cy="1386" r="3.5" fill="#FFFFFF" stroke="#0D9488" stroke-width="2" />
+<polygon points="2201,1386 2191,1381 2193,1386 2191,1391" fill="#0D9488" />
+<text x="2211" y="1386" class="legend-txt">Optional / Nullable FK</text>
+</svg>

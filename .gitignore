@@ -1,0 +1,21 @@
+# Dependencies (directories and macOS iCloud .nosync symlinks)
+node_modules
+node_modules.nosync
+**/node_modules
+**/node_modules.nosync
+
+# Build outputs
+frontend/dist/
+dist/
+
+# Environment & local logs
+.env
+*.log
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+
+# Runtime uploads
+backend/uploads/*
+!backend/uploads/.gitkeep
