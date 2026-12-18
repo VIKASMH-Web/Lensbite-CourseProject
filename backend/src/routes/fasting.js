@@ -8,12 +8,12 @@ const router = express.Router();
 router.get('/', authenticateToken, async (req, res) => {
   try {
     const db = await getDb();
-    const active = db.get(
+    const active = await db.get(
       "SELECT * FROM fasting_sessions WHERE user_id = $uid AND status = 'active' ORDER BY start_time DESC LIMIT 1",
       { $uid: req.user.id }
     );
 
-    const history = db.query(
+    const history = await db.query(
       "SELECT * FROM fasting_sessions WHERE user_id = $uid AND status = 'completed' ORDER BY end_time DESC LIMIT 15",
       { $uid: req.user.id }
     );
@@ -49,8 +49,7 @@ router.post('/start', authenticateToken, async (req, res) => {
     const { schedule_type, target_hours } = req.body;
     const db = await getDb();
 
-    // End any existing active sessions
-    db.run(
+    await db.run(
       "UPDATE fasting_sessions SET status = 'cancelled' WHERE user_id = $uid AND status = 'active'",
       { $uid: req.user.id }
     );
@@ -59,7 +58,7 @@ router.post('/start', authenticateToken, async (req, res) => {
     const startTime = new Date().toISOString();
     const hours = target_hours || (schedule_type === '18:6' ? 18 : schedule_type === '20:4' ? 20 : 16);
 
-    db.run(
+    await db.run(
       `INSERT INTO fasting_sessions (id, user_id, schedule_type, start_time, target_hours, status)
        VALUES ($id, $uid, $type, $start, $hours, 'active')`,
       {
@@ -80,7 +79,7 @@ router.post('/start', authenticateToken, async (req, res) => {
 router.post('/end', authenticateToken, async (req, res) => {
   try {
     const db = await getDb();
-    const active = db.get(
+    const active = await db.get(
       "SELECT * FROM fasting_sessions WHERE user_id = $uid AND status = 'active' ORDER BY start_time DESC LIMIT 1",
       { $uid: req.user.id }
     );
@@ -94,7 +93,7 @@ router.post('/end', authenticateToken, async (req, res) => {
     const end = new Date(endTime).getTime();
     const actualHours = Math.round(((end - start) / (1000 * 60 * 60)) * 10) / 10;
 
-    db.run(
+    await db.run(
       `UPDATE fasting_sessions SET
          end_time = $end,
          actual_hours = $hours,
@@ -117,4 +116,3 @@ router.post('/end', authenticateToken, async (req, res) => {
 });
 
 export default router;
-

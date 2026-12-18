@@ -10,12 +10,12 @@ router.get('/daily', authenticateToken, async (req, res) => {
     const targetDate = date || new Date().toISOString().split('T')[0];
     const db = await getDb();
 
-    const record = db.get(
+    const record = await db.get(
       'SELECT * FROM nutrition_records WHERE user_id = $uid AND record_date = $date',
       { $uid: req.user.id, $date: targetDate }
     );
 
-    const goals = db.get('SELECT * FROM nutrition_goals WHERE user_id = $uid', { $uid: req.user.id }) || {
+    const goals = (await db.get('SELECT * FROM nutrition_goals WHERE user_id = $uid', { $uid: req.user.id })) || {
       daily_calories: 2150,
       protein_g: 110,
       carbs_g: 240,
@@ -23,7 +23,7 @@ router.get('/daily', authenticateToken, async (req, res) => {
       water_ml: 2500
     };
 
-    const meals = db.query(
+    const meals = await db.query(
       'SELECT m.*, (SELECT COUNT(*) FROM meal_items WHERE meal_id = m.id) as item_count FROM meals m WHERE user_id = $uid AND meal_date = $date',
       { $uid: req.user.id, $date: targetDate }
     );
@@ -56,8 +56,7 @@ router.get('/daily', authenticateToken, async (req, res) => {
 router.get('/weekly', authenticateToken, async (req, res) => {
   try {
     const db = await getDb();
-    // Get last 7 days of records
-    const records = db.query(
+    const records = await db.query(
       `SELECT record_date, total_calories, total_protein_g, total_carbs_g, total_fat_g
        FROM nutrition_records
        WHERE user_id = $uid
@@ -75,7 +74,7 @@ router.get('/weekly', authenticateToken, async (req, res) => {
 router.get('/monthly', authenticateToken, async (req, res) => {
   try {
     const db = await getDb();
-    const records = db.query(
+    const records = await db.query(
       `SELECT record_date, total_calories, total_protein_g, total_carbs_g, total_fat_g
        FROM nutrition_records
        WHERE user_id = $uid
@@ -91,4 +90,3 @@ router.get('/monthly', authenticateToken, async (req, res) => {
 });
 
 export default router;
-

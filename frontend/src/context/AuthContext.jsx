@@ -27,13 +27,13 @@ const DEFAULT_GOALS = {
 const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {
-  // Always active by default — no login required to view or use the app
   const [user, setUser] = useState(DEFAULT_USER);
   const [profile, setProfile] = useState(DEFAULT_PROFILE);
   const [goals, setGoals] = useState(DEFAULT_GOALS);
   const [loading, setLoading] = useState(false);
   const [isOnline, setIsOnline] = useState(navigator.onLine);
   const [syncStatus, setSyncStatus] = useState({ syncing: false, pending: 0 });
+  const [sessionExpired, setSessionExpired] = useState(false);
 
   useEffect(() => {
     const handleOnline = () => {
@@ -41,15 +41,23 @@ export function AuthProvider({ children }) {
       triggerSync();
     };
     const handleOffline = () => setIsOnline(false);
+    const handleSessionExpired = () => {
+      setSessionExpired(true);
+      setUser(DEFAULT_USER);
+      setProfile(DEFAULT_PROFILE);
+      setGoals(DEFAULT_GOALS);
+    };
 
     window.addEventListener('online', handleOnline);
     window.addEventListener('offline', handleOffline);
+    window.addEventListener('lensbite:session-expired', handleSessionExpired);
 
     checkUser();
 
     return () => {
       window.removeEventListener('online', handleOnline);
       window.removeEventListener('offline', handleOffline);
+      window.removeEventListener('lensbite:session-expired', handleSessionExpired);
     };
   }, []);
 
@@ -70,44 +78,50 @@ export function AuthProvider({ children }) {
         setUser(data.user);
         if (data.profile) setProfile(data.profile);
         if (data.goals) setGoals(data.goals);
+        setSessionExpired(false);
       }
     } catch (err) {
-      // Backend may be offline or syncing, retain default active user
-      console.info('Using active demo profile (no login required)');
+      if (err?.status === 401) {
+        setUser(DEFAULT_USER);
+        setProfile(DEFAULT_PROFILE);
+        setGoals(DEFAULT_GOALS);
+      } else {
+        console.info('Using active demo profile (backend offline or unreachable)');
+      }
     }
   };
 
   const login = async (email, password) => {
-    try {
-      const res = await api.auth.login(email, password);
-      localStorage.setItem('lensbite_token', res.token);
-      setUser(res.user);
-      await checkUser();
-      return res;
-    } catch (e) {
-      return { user: DEFAULT_USER };
-    }
+    const res = await api.auth.login(email, password);
+    localStorage.setItem('lensbite_token', res.token);
+    setSessionExpired(false);
+    setUser(res.user);
+    await checkUser();
+    return res;
   };
 
   const loginDemoUser = async () => {
+    localStorage.removeItem('lensbite_token');
+    setSessionExpired(false);
+    setUser(DEFAULT_USER);
+    setProfile(DEFAULT_PROFILE);
+    setGoals(DEFAULT_GOALS);
+    await checkUser();
     return { user: DEFAULT_USER };
   };
 
   const register = async (userData) => {
-    try {
-      const res = await api.auth.register(userData);
-      localStorage.setItem('lensbite_token', res.token);
-      setUser(res.user);
-      await checkUser();
-      return res;
-    } catch (e) {
-      return { user: DEFAULT_USER };
-    }
+    const res = await api.auth.register(userData);
+    localStorage.setItem('lensbite_token', res.token);
+    setSessionExpired(false);
+    setUser(res.user);
+    await checkUser();
+    return res;
   };
 
   const logout = () => {
-    // Keep default active profile so user can still view the app freely
     localStorage.removeItem('lensbite_token');
+    setSessionExpired(false);
     setUser(DEFAULT_USER);
     setProfile(DEFAULT_PROFILE);
     setGoals(DEFAULT_GOALS);
@@ -121,6 +135,7 @@ export function AuthProvider({ children }) {
       loading,
       isOnline,
       syncStatus,
+      sessionExpired,
       login,
       loginDemoUser,
       register,

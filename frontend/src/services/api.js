@@ -1,14 +1,54 @@
-const API_BASE = '/api';
+const rawApiUrl = (import.meta.env.VITE_API_URL || '').trim().replace(/\/+$/, '');
+export const API_BASE = rawApiUrl
+  ? rawApiUrl.endsWith('/api')
+    ? rawApiUrl
+    : `${rawApiUrl}/api`
+  : '/api';
 
-function getHeaders() {
+function getHeaders(extraHeaders = {}, includeJsonContentType = true) {
   const token = localStorage.getItem('lensbite_token');
-  const headers = {
-    'Content-Type': 'application/json',
-  };
+  const headers = { ...extraHeaders };
+  if (includeJsonContentType && !headers['Content-Type']) {
+    headers['Content-Type'] = 'application/json';
+  }
   if (token) {
     headers['Authorization'] = `Bearer ${token}`;
   }
   return headers;
+}
+
+async function apiFetch(endpoint, options = {}) {
+  const { isFormData = false, headers: customHeaders = {}, ...rest } = options;
+  const res = await fetch(`${API_BASE}${endpoint}`, {
+    ...rest,
+    headers: getHeaders(customHeaders, !isFormData)
+  });
+
+  const data = await res.json().catch(() => ({}));
+
+  if (res.status === 401) {
+    const hadToken = Boolean(localStorage.getItem('lensbite_token'));
+    if (hadToken) {
+      localStorage.removeItem('lensbite_token');
+      window.dispatchEvent(
+        new CustomEvent('lensbite:session-expired', {
+          detail: { message: data.error || 'Session expired. Please sign in again.' }
+        })
+      );
+    }
+    const err = new Error(data.error || 'Authentication required');
+    err.status = 401;
+    err.code = data.code || 'UNAUTHORIZED';
+    throw err;
+  }
+
+  if (!res.ok) {
+    const err = new Error(data.error || `Request failed (${res.status})`);
+    err.status = res.status;
+    throw err;
+  }
+
+  return data;
 }
 
 // Offline queue management
@@ -55,103 +95,74 @@ export async function processOfflineQueue() {
 
 export const api = {
   auth: {
-    async register(data) {
-      const res = await fetch(`${API_BASE}/auth/register`, {
+    register(data) {
+      return apiFetch('/auth/register', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data)
       });
-      const json = await res.json();
-      if (!res.ok) throw new Error(json.error || 'Registration failed');
-      return json;
     },
-    async login(email, password) {
-      const res = await fetch(`${API_BASE}/auth/login`, {
+    login(email, password) {
+      return apiFetch('/auth/login', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, password })
       });
-      const json = await res.json();
-      if (!res.ok) throw new Error(json.error || 'Login failed');
-      return json;
     },
-    async me() {
-      const res = await fetch(`${API_BASE}/auth/me`, {
-        headers: getHeaders()
-      });
-      const json = await res.json();
-      if (!res.ok) throw new Error(json.error || 'Failed to fetch user');
-      return json;
+    me() {
+      return apiFetch('/auth/me');
     }
   },
 
   profile: {
-    async get() {
-      const res = await fetch(`${API_BASE}/profile`, { headers: getHeaders() });
-      return res.json();
+    get() {
+      return apiFetch('/profile');
     },
-    async update(data) {
-      const res = await fetch(`${API_BASE}/profile`, {
+    update(data) {
+      return apiFetch('/profile', {
         method: 'PUT',
-        headers: getHeaders(),
         body: JSON.stringify(data)
       });
-      return res.json();
     }
   },
 
   foods: {
-    async search(query, category) {
+    search(query, category) {
       const params = new URLSearchParams();
       if (query) params.append('search', query);
       if (category) params.append('category', category);
-      const res = await fetch(`${API_BASE}/foods?${params.toString()}`, { headers: getHeaders() });
-      return res.json();
+      return apiFetch(`/foods?${params.toString()}`);
     },
-    async scanImage(formData) {
-      const token = localStorage.getItem('lensbite_token');
-      const headers = {};
-      if (token) headers['Authorization'] = `Bearer ${token}`;
-      const res = await fetch(`${API_BASE}/foods/scan`, {
+    scanImage(formData) {
+      return apiFetch('/foods/scan', {
         method: 'POST',
-        headers,
+        isFormData: true,
         body: formData
       });
-      return res.json();
     },
-    async lookupBarcode(barcode) {
-      const res = await fetch(`${API_BASE}/foods/barcode`, {
+    lookupBarcode(barcode) {
+      return apiFetch('/foods/barcode', {
         method: 'POST',
-        headers: getHeaders(),
         body: JSON.stringify({ barcode })
       });
-      return res.json();
     },
-    async parseVoice(transcript) {
-      const res = await fetch(`${API_BASE}/foods/voice`, {
+    parseVoice(transcript) {
+      return apiFetch('/foods/voice', {
         method: 'POST',
-        headers: getHeaders(),
         body: JSON.stringify({ transcript })
       });
-      return res.json();
     }
   },
 
   meals: {
-    async list(params = {}) {
+    list(params = {}) {
       const q = new URLSearchParams(params).toString();
-      const res = await fetch(`${API_BASE}/meals?${q}`, { headers: getHeaders() });
-      return res.json();
+      return apiFetch(`/meals?${q}`);
     },
     async create(mealData) {
       try {
-        const res = await fetch(`${API_BASE}/meals`, {
+        return await apiFetch('/meals', {
           method: 'POST',
-          headers: getHeaders(),
           body: JSON.stringify(mealData)
         });
-        if (!res.ok) throw new Error('Network error');
-        return await res.json();
       } catch (err) {
         if (!navigator.onLine) {
           queueOfflineAction({ type: 'LOG_MEAL', data: mealData });
@@ -160,45 +171,37 @@ export const api = {
         throw err;
       }
     },
-    async delete(id) {
-      const res = await fetch(`${API_BASE}/meals/${id}`, {
-        method: 'DELETE',
-        headers: getHeaders()
+    delete(id) {
+      return apiFetch(`/meals/${id}`, {
+        method: 'DELETE'
       });
-      return res.json();
     }
   },
 
   nutrition: {
-    async daily(date) {
+    daily(date) {
       const q = date ? `?date=${date}` : '';
-      const res = await fetch(`${API_BASE}/nutrition/daily${q}`, { headers: getHeaders() });
-      return res.json();
+      return apiFetch(`/nutrition/daily${q}`);
     },
-    async weekly() {
-      const res = await fetch(`${API_BASE}/nutrition/weekly`, { headers: getHeaders() });
-      return res.json();
+    weekly() {
+      return apiFetch('/nutrition/weekly');
     },
-    async monthly() {
-      const res = await fetch(`${API_BASE}/nutrition/monthly`, { headers: getHeaders() });
-      return res.json();
+    monthly() {
+      return apiFetch('/nutrition/monthly');
     }
   },
 
   hydration: {
-    async get(date) {
+    get(date) {
       const q = date ? `?date=${date}` : '';
-      const res = await fetch(`${API_BASE}/hydration${q}`, { headers: getHeaders() });
-      return res.json();
+      return apiFetch(`/hydration${q}`);
     },
     async log(data) {
       try {
-        const res = await fetch(`${API_BASE}/hydration`, {
+        return await apiFetch('/hydration', {
           method: 'POST',
-          headers: getHeaders(),
           body: JSON.stringify(data)
         });
-        return await res.json();
       } catch (err) {
         if (!navigator.onLine) {
           queueOfflineAction({ type: 'LOG_HYDRATION', data });
@@ -207,73 +210,57 @@ export const api = {
         throw err;
       }
     },
-    async delete(id) {
-      const res = await fetch(`${API_BASE}/hydration/${id}`, {
-        method: 'DELETE',
-        headers: getHeaders()
+    delete(id) {
+      return apiFetch(`/hydration/${id}`, {
+        method: 'DELETE'
       });
-      return res.json();
     }
   },
 
   fasting: {
-    async get() {
-      const res = await fetch(`${API_BASE}/fasting`, { headers: getHeaders() });
-      return res.json();
+    get() {
+      return apiFetch('/fasting');
     },
-    async start(schedule_type, target_hours) {
-      const res = await fetch(`${API_BASE}/fasting/start`, {
+    start(schedule_type, target_hours) {
+      return apiFetch('/fasting/start', {
         method: 'POST',
-        headers: getHeaders(),
         body: JSON.stringify({ schedule_type, target_hours })
       });
-      return res.json();
     },
-    async end() {
-      const res = await fetch(`${API_BASE}/fasting/end`, {
-        method: 'POST',
-        headers: getHeaders()
+    end() {
+      return apiFetch('/fasting/end', {
+        method: 'POST'
       });
-      return res.json();
     }
   },
 
   recipes: {
-    async list(params = {}) {
+    list(params = {}) {
       const q = new URLSearchParams(params).toString();
-      const res = await fetch(`${API_BASE}/recipes?${q}`, { headers: getHeaders() });
-      return res.json();
+      return apiFetch(`/recipes?${q}`);
     },
-    async create(data) {
-      const res = await fetch(`${API_BASE}/recipes`, {
+    create(data) {
+      return apiFetch('/recipes', {
         method: 'POST',
-        headers: getHeaders(),
         body: JSON.stringify(data)
       });
-      return res.json();
     },
-    async calculate(ingredients) {
-      const res = await fetch(`${API_BASE}/recipes/calculate`, {
+    calculate(ingredients) {
+      return apiFetch('/recipes/calculate', {
         method: 'POST',
-        headers: getHeaders(),
         body: JSON.stringify({ ingredients })
       });
-      return res.json();
     },
-    async toggleBookmark(id) {
-      const res = await fetch(`${API_BASE}/recipes/${id}/bookmark`, {
-        method: 'POST',
-        headers: getHeaders()
+    toggleBookmark(id) {
+      return apiFetch(`/recipes/${id}/bookmark`, {
+        method: 'POST'
       });
-      return res.json();
     }
   },
 
   reports: {
-    async summary() {
-      const res = await fetch(`${API_BASE}/reports/summary`, { headers: getHeaders() });
-      return res.json();
+    summary() {
+      return apiFetch('/reports/summary');
     }
   }
 };
-

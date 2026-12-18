@@ -3,10 +3,9 @@ import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import { v4 as uuidv4 } from 'uuid';
 import { getDb } from '../db/connection.js';
-import { authenticateToken } from '../middleware/auth.js';
+import { authenticateToken, getJwtSecret } from '../middleware/auth.js';
 
 const router = express.Router();
-const JWT_SECRET = process.env.JWT_SECRET || 'lensbite_jwt_secret_change_in_production';
 
 // Register
 router.post('/register', async (req, res) => {
@@ -17,8 +16,9 @@ router.post('/register', async (req, res) => {
       return res.status(400).json({ error: 'Name, email, and password are required' });
     }
 
+    const normalizedEmail = String(email).trim().toLowerCase();
     const db = await getDb();
-    const existing = db.get('SELECT id FROM users WHERE email = $email', { $email: email.toLowerCase() });
+    const existing = await db.get('SELECT id FROM users WHERE email = $email', { $email: normalizedEmail });
     if (existing) {
       return res.status(409).json({ error: 'An account with this email already exists' });
     }
@@ -27,19 +27,17 @@ router.post('/register', async (req, res) => {
     const passwordHash = await bcrypt.hash(password, salt);
     const userId = uuidv4();
 
-    // Insert user
-    db.run(
+    await db.run(
       'INSERT INTO users (id, email, password_hash, name) VALUES ($id, $email, $hash, $name)',
       {
         $id: userId,
-        $email: email.toLowerCase(),
+        $email: normalizedEmail,
         $hash: passwordHash,
         $name: name
       }
     );
 
-    // Insert user profile
-    db.run(
+    await db.run(
       `INSERT INTO user_profiles (id, user_id, age, height_cm, weight_kg, activity_level)
        VALUES ($id, $user_id, $age, $height_cm, $weight_kg, $activity_level)`,
       {
@@ -52,8 +50,7 @@ router.post('/register', async (req, res) => {
       }
     );
 
-    // Insert default nutrition goals (BMR estimation)
-    db.run(
+    await db.run(
       `INSERT INTO nutrition_goals (id, user_id, daily_calories, protein_g, carbs_g, fat_g, water_ml)
        VALUES ($id, $user_id, 2150, 110, 240, 65, 2750)`,
       {
@@ -62,16 +59,14 @@ router.post('/register', async (req, res) => {
       }
     );
 
-    // Insert settings
-    db.run(
+    await db.run(
       'INSERT INTO user_settings (id, user_id) VALUES ($id, $user_id)',
       { $id: uuidv4(), $user_id: userId }
     );
 
-    // Add dietary preferences if provided
     if (Array.isArray(dietary_preferences)) {
       for (const pref of dietary_preferences) {
-        db.run('INSERT INTO dietary_preferences (id, user_id, preference) VALUES ($id, $user_id, $pref)', {
+        await db.run('INSERT INTO dietary_preferences (id, user_id, preference) VALUES ($id, $user_id, $pref)', {
           $id: uuidv4(),
           $user_id: userId,
           $pref: pref
@@ -79,11 +74,11 @@ router.post('/register', async (req, res) => {
       }
     }
 
-    const token = jwt.sign({ id: userId, email: email.toLowerCase(), name }, JWT_SECRET, { expiresIn: '7d' });
+    const token = jwt.sign({ id: userId, email: normalizedEmail, name }, getJwtSecret(), { expiresIn: '7d' });
 
     res.status(201).json({
       token,
-      user: { id: userId, email: email.toLowerCase(), name }
+      user: { id: userId, email: normalizedEmail, name }
     });
   } catch (err) {
     console.error('Registration error:', err);
@@ -99,8 +94,9 @@ router.post('/login', async (req, res) => {
       return res.status(400).json({ error: 'Email and password are required' });
     }
 
+    const normalizedEmail = String(email).trim().toLowerCase();
     const db = await getDb();
-    const user = db.get('SELECT * FROM users WHERE email = $email', { $email: email.toLowerCase() });
+    const user = await db.get('SELECT * FROM users WHERE email = $email', { $email: normalizedEmail });
     if (!user) {
       return res.status(401).json({ error: 'Invalid email or password' });
     }
@@ -110,7 +106,7 @@ router.post('/login', async (req, res) => {
       return res.status(401).json({ error: 'Invalid email or password' });
     }
 
-    const token = jwt.sign({ id: user.id, email: user.email, name: user.name }, JWT_SECRET, { expiresIn: '7d' });
+    const token = jwt.sign({ id: user.id, email: user.email, name: user.name }, getJwtSecret(), { expiresIn: '7d' });
 
     res.json({
       token,
@@ -126,15 +122,15 @@ router.post('/login', async (req, res) => {
 router.get('/me', authenticateToken, async (req, res) => {
   try {
     const db = await getDb();
-    const user = db.get('SELECT id, email, name, created_at FROM users WHERE id = $id', { $id: req.user.id });
+    const user = await db.get('SELECT id, email, name, created_at FROM users WHERE id = $id', { $id: req.user.id });
     if (!user) {
       return res.status(404).json({ error: 'User not found' });
     }
 
-    const profile = db.get('SELECT * FROM user_profiles WHERE user_id = $id', { $id: req.user.id }) || {};
-    const goals = db.get('SELECT * FROM nutrition_goals WHERE user_id = $id', { $id: req.user.id }) || {};
-    const prefs = db.query('SELECT preference FROM dietary_preferences WHERE user_id = $id', { $id: req.user.id });
-    const allergens = db.query('SELECT allergen, severity FROM allergens WHERE user_id = $id', { $id: req.user.id });
+    const profile = (await db.get('SELECT * FROM user_profiles WHERE user_id = $id', { $id: req.user.id })) || {};
+    const goals = (await db.get('SELECT * FROM nutrition_goals WHERE user_id = $id', { $id: req.user.id })) || {};
+    const prefs = await db.query('SELECT preference FROM dietary_preferences WHERE user_id = $id', { $id: req.user.id });
+    const allergens = await db.query('SELECT allergen, severity FROM allergens WHERE user_id = $id', { $id: req.user.id });
 
     res.json({
       user,
@@ -150,4 +146,3 @@ router.get('/me', authenticateToken, async (req, res) => {
 });
 
 export default router;
-

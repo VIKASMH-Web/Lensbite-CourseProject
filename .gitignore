@@ -10,6 +10,10 @@ dist/
 
 # Environment & local logs
 .env
+.env.local
+.env.*.local
+**/.env
+**/.env.local
 *.log
 
 # OS & editor artifacts

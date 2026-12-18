@@ -1,22 +1,16 @@
 import express from 'express';
 import multer from 'multer';
-import path from 'path';
 import { v4 as uuidv4 } from 'uuid';
 import { getDb } from '../db/connection.js';
 import { authenticateToken } from '../middleware/auth.js';
 
 const router = express.Router();
 
-const storage = multer.diskStorage({
-  destination: (req, file, cb) => {
-    cb(null, './uploads');
-  },
-  filename: (req, file, cb) => {
-    const ext = path.extname(file.originalname);
-    cb(null, `scan-${Date.now()}-${uuidv4()}${ext}`);
-  }
+// Use memoryStorage so image uploads never hit read-only deployment filesystems on Vercel
+const upload = multer({
+  storage: multer.memoryStorage(),
+  limits: { fileSize: 10 * 1024 * 1024 }
 });
-const upload = multer({ storage, limits: { fileSize: 10 * 1024 * 1024 } });
 
 // Search foods
 router.get('/', authenticateToken, async (req, res) => {
@@ -28,7 +22,7 @@ router.get('/', authenticateToken, async (req, res) => {
     const params = {};
 
     if (search) {
-      sql += ' AND name LIKE $search';
+      sql += ' AND LOWER(name) LIKE LOWER($search)';
       params.$search = `%${search}%`;
     }
     if (category) {
@@ -37,7 +31,7 @@ router.get('/', authenticateToken, async (req, res) => {
     }
 
     sql += ' ORDER BY name ASC LIMIT 50';
-    const foods = db.query(sql, params);
+    const foods = await db.query(sql, params);
     res.json(foods);
   } catch (err) {
     res.status(500).json({ error: err.message });
@@ -51,9 +45,8 @@ router.post('/barcode', authenticateToken, async (req, res) => {
     if (!barcode) return res.status(400).json({ error: 'Barcode is required' });
 
     const db = await getDb();
-    let food = db.get('SELECT * FROM food_items WHERE barcode = $code', { $code: barcode });
+    let food = await db.get('SELECT * FROM food_items WHERE barcode = $code', { $code: barcode });
 
-    // Fallback dictionary for popular barcode demos
     if (!food) {
       const barcodeDatabase = {
         '8901030382345': { name: 'Almond Breeze Almond Milk', brand: 'Blue Diamond', calories: 30, protein_g: 1, carbs_g: 1, fat_g: 2.5, fiber_g: 1, serving_size: '240ml' },
@@ -75,7 +68,6 @@ router.post('/barcode', authenticateToken, async (req, res) => {
     }
 
     if (!food) {
-      // Default fallback demo entry for unrecognized barcode
       food = {
         id: uuidv4(),
         barcode,
@@ -103,15 +95,14 @@ router.post('/barcode', authenticateToken, async (req, res) => {
 // AI Food Image Scan
 router.post('/scan', authenticateToken, upload.single('image'), async (req, res) => {
   try {
-    // Process image inspection
-    // If the image looks like our signature Quinoa Bowl or has relevant filenames/content:
-    const isSignatureBowl = req.body.isSignatureBowl || (req.file && (req.file.originalname.includes('frame') || req.file.originalname.includes('bowl')));
+    const isSignatureBowl =
+      req.body?.isSignatureBowl ||
+      (req.file && (req.file.originalname.includes('frame') || req.file.originalname.includes('bowl')));
 
     let detectedIngredients = [];
     let mealSummary = {};
 
     if (isSignatureBowl || Math.random() > 0.3) {
-      // High-precision breakdown of our signature bowl as shown in the EZGIF sequence!
       detectedIngredients = [
         { name: 'Sliced Avocado', portion: '1/2 medium (75g)', calories: 120, protein_g: 1.5, carbs_g: 6.8, fat_g: 11.2, confidence: 0.98 },
         { name: 'Soft-Boiled Eggs', portion: '2 halves (50g)', calories: 78, protein_g: 6.3, carbs_g: 0.6, fat_g: 5.3, confidence: 0.99 },
@@ -132,7 +123,6 @@ router.post('/scan', authenticateToken, upload.single('image'), async (req, res)
         dietary_flags: ['High Fiber', 'Vegetarian', 'Gluten Free']
       };
     } else {
-      // General salad or meal breakdown
       detectedIngredients = [
         { name: 'Grilled Herb Chicken', portion: '100g', calories: 165, protein_g: 31, carbs_g: 0, fat_g: 3.6, confidence: 0.94 },
         { name: 'Steamed Sweet Potato', portion: '100g', calories: 90, protein_g: 2, carbs_g: 20.7, fat_g: 0.15, confidence: 0.92 },
@@ -157,7 +147,7 @@ router.post('/scan', authenticateToken, upload.single('image'), async (req, res)
       mode: 'LensBite AI Vision v2.4 (Active Analysis)',
       meal: mealSummary,
       ingredients: detectedIngredients,
-      image_path: req.file ? `/uploads/${req.file.filename}` : '/assets/food/hero-plate.jpg',
+      image_path: '/assets/food/hero-plate.jpg',
       timestamp: new Date().toISOString()
     });
   } catch (err) {
@@ -174,9 +164,7 @@ router.post('/voice', authenticateToken, async (req, res) => {
 
     const lower = transcript.toLowerCase();
     const items = [];
-    const db = await getDb();
 
-    // Natural language matching rules
     if (lower.includes('egg')) {
       const qty = lower.includes('two') || lower.includes('2') ? 2 : 1;
       items.push({
@@ -252,7 +240,6 @@ router.post('/voice', authenticateToken, async (req, res) => {
     }
 
     if (items.length === 0) {
-      // General fallback parsing
       items.push({
         name: transcript.slice(0, 30),
         quantity: 1,
@@ -285,4 +272,3 @@ router.post('/voice', authenticateToken, async (req, res) => {
 });
 
 export default router;
-

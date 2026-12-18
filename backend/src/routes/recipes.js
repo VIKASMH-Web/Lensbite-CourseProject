@@ -10,7 +10,7 @@ router.get('/', authenticateToken, async (req, res) => {
     const { category, dietary } = req.query;
     const db = await getDb();
 
-    let sql = 'SELECT * FROM recipes WHERE is_public = 1 OR user_id = $uid';
+    let sql = 'SELECT * FROM recipes WHERE (is_public = 1 OR user_id = $uid)';
     const params = { $uid: req.user.id };
 
     if (category) {
@@ -18,15 +18,14 @@ router.get('/', authenticateToken, async (req, res) => {
       params.$cat = category;
     }
     if (dietary) {
-      sql += ' AND dietary_tags LIKE $diet';
+      sql += ' AND LOWER(dietary_tags) LIKE LOWER($diet)';
       params.$diet = `%${dietary}%`;
     }
 
     sql += ' ORDER BY created_at DESC';
-    const recipes = db.query(sql, params);
+    const recipes = await db.query(sql, params);
 
-    // Get bookmark status for user
-    const saved = db.query('SELECT recipe_id FROM saved_recipes WHERE user_id = $uid', { $uid: req.user.id });
+    const saved = await db.query('SELECT recipe_id FROM saved_recipes WHERE user_id = $uid', { $uid: req.user.id });
     const savedSet = new Set(saved.map(s => s.recipe_id));
 
     const enriched = recipes.map(r => ({
@@ -96,7 +95,7 @@ router.post('/', authenticateToken, async (req, res) => {
     const db = await getDb();
     const id = uuidv4();
 
-    db.run(
+    await db.run(
       `INSERT INTO recipes (id, user_id, name, description, prep_time_min, cook_time_min, servings, total_calories, total_protein_g, total_carbs_g, total_fat_g, instructions, category, dietary_tags, is_public)
        VALUES ($id, $uid, $name, $desc, $prep, $cook, $serv, $cals, $prot, $carbs, $fat, $inst, $cat, $tags, 0)`,
       {
@@ -119,7 +118,7 @@ router.post('/', authenticateToken, async (req, res) => {
 
     if (Array.isArray(ingredients)) {
       for (const ing of ingredients) {
-        db.run(
+        await db.run(
           `INSERT INTO recipe_ingredients (id, recipe_id, ingredient_name, quantity, unit, calories, protein_g, carbs_g, fat_g)
            VALUES ($id, $rid, $name, $qty, $unit, $cals, $p, $c, $f)`,
           {
@@ -146,16 +145,16 @@ router.post('/', authenticateToken, async (req, res) => {
 router.post('/:id/bookmark', authenticateToken, async (req, res) => {
   try {
     const db = await getDb();
-    const existing = db.get('SELECT id FROM saved_recipes WHERE user_id = $uid AND recipe_id = $rid', {
+    const existing = await db.get('SELECT id FROM saved_recipes WHERE user_id = $uid AND recipe_id = $rid', {
       $uid: req.user.id,
       $rid: req.params.id
     });
 
     if (existing) {
-      db.run('DELETE FROM saved_recipes WHERE id = $id', { $id: existing.id });
+      await db.run('DELETE FROM saved_recipes WHERE id = $id', { $id: existing.id });
       res.json({ saved: false, message: 'Removed from bookmarks' });
     } else {
-      db.run('INSERT INTO saved_recipes (id, user_id, recipe_id) VALUES ($id, $uid, $rid)', {
+      await db.run('INSERT INTO saved_recipes (id, user_id, recipe_id) VALUES ($id, $uid, $rid)', {
         $id: uuidv4(),
         $uid: req.user.id,
         $rid: req.params.id
@@ -168,4 +167,3 @@ router.post('/:id/bookmark', authenticateToken, async (req, res) => {
 });
 
 export default router;
-

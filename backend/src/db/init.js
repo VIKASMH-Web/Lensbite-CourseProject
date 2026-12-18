@@ -1,6 +1,12 @@
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+import bcrypt from 'bcryptjs';
 import { getDb } from './connection.js';
 
-const schema = `
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+
+const sqliteSchema = `
 CREATE TABLE IF NOT EXISTS users (
   id TEXT PRIMARY KEY,
   email TEXT UNIQUE NOT NULL,
@@ -84,7 +90,7 @@ CREATE TABLE IF NOT EXISTS meals (
 CREATE TABLE IF NOT EXISTS meal_items (
   id TEXT PRIMARY KEY,
   meal_id TEXT NOT NULL REFERENCES meals(id) ON DELETE CASCADE,
-  food_item_id TEXT REFERENCES food_items(id),
+  food_item_id TEXT REFERENCES food_items(id) ON DELETE SET NULL,
   food_name TEXT NOT NULL,
   quantity REAL DEFAULT 1,
   serving_size TEXT DEFAULT '1 serving',
@@ -156,7 +162,7 @@ CREATE TABLE IF NOT EXISTS recipes (
 CREATE TABLE IF NOT EXISTS recipe_ingredients (
   id TEXT PRIMARY KEY,
   recipe_id TEXT NOT NULL REFERENCES recipes(id) ON DELETE CASCADE,
-  food_item_id TEXT REFERENCES food_items(id),
+  food_item_id TEXT REFERENCES food_items(id) ON DELETE SET NULL,
   ingredient_name TEXT NOT NULL,
   quantity REAL DEFAULT 1,
   unit TEXT DEFAULT 'g',
@@ -197,26 +203,97 @@ CREATE TABLE IF NOT EXISTS user_settings (
 );
 `;
 
+let initPromise = null;
+
 export async function initializeDatabase() {
-  const db = await getDb();
-  db.exec(schema);
+  if (initPromise) return initPromise;
 
-  // Check food items - seed if empty or missing Indian items
-  const checkRoti = db.get('SELECT id FROM food_items WHERE id = $id', { $id: 'f_roti' });
-  if (!checkRoti) {
-    seedFoodItems(db);
-  }
+  initPromise = (async () => {
+    const db = await getDb();
+    if (db.dialect === 'postgres') {
+      const pgSql = fs.readFileSync(path.join(__dirname, 'postgresSchema.sql'), 'utf8');
+      await db.exec(pgSql);
+    } else {
+      await db.exec(sqliteSchema);
+    }
 
-  // Check recipes - seed if empty or missing Thali
-  const checkThali = db.get('SELECT id FROM recipes WHERE id = $id', { $id: 'r_thali' });
-  if (!checkThali) {
-    seedRecipes(db);
-  }
+    // Ensure at least one default demo user exists for guest/no-login mode
+    const anyUser = await db.get('SELECT id FROM users LIMIT 1');
+    if (!anyUser) {
+      await seedDemoUser(db);
+    }
 
-  console.log('Database initialized successfully with tables and seed data.');
+    const checkRoti = await db.get('SELECT id FROM food_items WHERE id = $id', { $id: 'f_roti' });
+    if (!checkRoti) {
+      await seedFoodItems(db);
+    }
+
+    const checkThali = await db.get('SELECT id FROM recipes WHERE id = $id', { $id: 'r_thali' });
+    if (!checkThali) {
+      await seedRecipes(db);
+    }
+
+    console.log(`Database initialized successfully (${db.dialect}) with tables and seed data.`);
+  })().catch(err => {
+    initPromise = null;
+    throw err;
+  });
+
+  return initPromise;
 }
 
-function seedFoodItems(db) {
+export function resetInitState() {
+  initPromise = null;
+}
+
+async function seedDemoUser(db) {
+  const demoId = '23699203-b0e5-477d-95db-7929f689648b';
+  const hash = await bcrypt.hash('lensbite-demo-2025', 10);
+
+  await db.run(
+    `INSERT INTO users (id, email, password_hash, name)
+     VALUES ($id, $email, $hash, $name)
+     ON CONFLICT (id) DO NOTHING`,
+    {
+      $id: demoId,
+      $email: 'demo@lensbite.health',
+      $hash: hash,
+      $name: 'Alex Rivera'
+    }
+  );
+
+  await db.run(
+    `INSERT INTO user_profiles (id, user_id, age, height_cm, weight_kg, activity_level)
+     VALUES ($id, $uid, 29, 178, 72, 'active')
+     ON CONFLICT (user_id) DO NOTHING`,
+    {
+      $id: 'prof-demo-001',
+      $uid: demoId
+    }
+  );
+
+  await db.run(
+    `INSERT INTO nutrition_goals (id, user_id, daily_calories, protein_g, carbs_g, fat_g, fiber_g, water_ml)
+     VALUES ($id, $uid, 2200, 130, 220, 65, 30, 2800)
+     ON CONFLICT (user_id) DO NOTHING`,
+    {
+      $id: 'goal-demo-001',
+      $uid: demoId
+    }
+  );
+
+  await db.run(
+    `INSERT INTO user_settings (id, user_id)
+     VALUES ($id, $uid)
+     ON CONFLICT (user_id) DO NOTHING`,
+    {
+      $id: 'set-demo-001',
+      $uid: demoId
+    }
+  );
+}
+
+async function seedFoodItems(db) {
   const foods = [
     { id: 'f_roti', name: 'Whole Wheat Phulka / Roti', calories: 104, protein_g: 3.1, carbs_g: 20.2, fat_g: 1.4, fiber_g: 3.2, serving_size: '1 roti (35g)', category: 'grain' },
     { id: 'f_dal', name: 'Tadka Toor Dal', calories: 118, protein_g: 7.8, carbs_g: 19.4, fat_g: 1.6, fiber_g: 5.1, serving_size: '1 katori (100g)', category: 'legume' },
@@ -236,9 +313,18 @@ function seedFoodItems(db) {
   ];
 
   for (const item of foods) {
-    db.run(
-      `INSERT OR REPLACE INTO food_items (id, name, calories, protein_g, carbs_g, fat_g, fiber_g, serving_size, category)
-       VALUES ($id, $name, $calories, $protein_g, $carbs_g, $fat_g, $fiber_g, $serving_size, $category)`,
+    await db.run(
+      `INSERT INTO food_items (id, name, calories, protein_g, carbs_g, fat_g, fiber_g, serving_size, category)
+       VALUES ($id, $name, $calories, $protein_g, $carbs_g, $fat_g, $fiber_g, $serving_size, $category)
+       ON CONFLICT (id) DO UPDATE SET
+         name = EXCLUDED.name,
+         calories = EXCLUDED.calories,
+         protein_g = EXCLUDED.protein_g,
+         carbs_g = EXCLUDED.carbs_g,
+         fat_g = EXCLUDED.fat_g,
+         fiber_g = EXCLUDED.fiber_g,
+         serving_size = EXCLUDED.serving_size,
+         category = EXCLUDED.category`,
       {
         $id: item.id,
         $name: item.name,
@@ -254,7 +340,7 @@ function seedFoodItems(db) {
   }
 }
 
-function seedRecipes(db) {
+async function seedRecipes(db) {
   const recipes = [
     {
       id: 'r_thali', name: 'Royal Indian Balanced Thali', description: 'Traditional balanced nutritional composition: stone-ground whole wheat rotis, slow-simmered tadka toor dal, fragrant basmati rice, iron-rich palak paneer, probiotic artisanal dahi, and fresh lemon kachumber.',
@@ -294,9 +380,23 @@ function seedRecipes(db) {
   ];
 
   for (const r of recipes) {
-    db.run(
-      `INSERT OR REPLACE INTO recipes (id, name, description, prep_time_min, cook_time_min, servings, total_calories, total_protein_g, total_carbs_g, total_fat_g, instructions, category, dietary_tags, is_public)
-       VALUES ($id, $name, $description, $prep_time_min, $cook_time_min, $servings, $total_calories, $total_protein_g, $total_carbs_g, $total_fat_g, $instructions, $category, $dietary_tags, $is_public)`,
+    await db.run(
+      `INSERT INTO recipes (id, name, description, prep_time_min, cook_time_min, servings, total_calories, total_protein_g, total_carbs_g, total_fat_g, instructions, category, dietary_tags, is_public)
+       VALUES ($id, $name, $description, $prep_time_min, $cook_time_min, $servings, $total_calories, $total_protein_g, $total_carbs_g, $total_fat_g, $instructions, $category, $dietary_tags, $is_public)
+       ON CONFLICT (id) DO UPDATE SET
+         name = EXCLUDED.name,
+         description = EXCLUDED.description,
+         prep_time_min = EXCLUDED.prep_time_min,
+         cook_time_min = EXCLUDED.cook_time_min,
+         servings = EXCLUDED.servings,
+         total_calories = EXCLUDED.total_calories,
+         total_protein_g = EXCLUDED.total_protein_g,
+         total_carbs_g = EXCLUDED.total_carbs_g,
+         total_fat_g = EXCLUDED.total_fat_g,
+         instructions = EXCLUDED.instructions,
+         category = EXCLUDED.category,
+         dietary_tags = EXCLUDED.dietary_tags,
+         is_public = EXCLUDED.is_public`,
       {
         $id: r.id,
         $name: r.name,
@@ -307,7 +407,7 @@ function seedRecipes(db) {
         $total_calories: r.total_calories,
         $total_protein_g: r.total_protein_g,
         $total_carbs_g: r.total_carbs_g,
-        $fat_g: r.total_fat_g,
+        $total_fat_g: r.total_fat_g,
         $instructions: r.instructions,
         $category: r.category,
         $dietary_tags: r.dietary_tags,
@@ -318,5 +418,10 @@ function seedRecipes(db) {
 }
 
 if (process.argv[1] && process.argv[1].endsWith('init.js')) {
-  initializeDatabase().catch(console.error);
+  initializeDatabase()
+    .then(() => process.exit(0))
+    .catch(err => {
+      console.error(err);
+      process.exit(1);
+    });
 }

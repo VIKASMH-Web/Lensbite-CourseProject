@@ -5,14 +5,20 @@ import { authenticateToken } from '../middleware/auth.js';
 
 const router = express.Router();
 
+function toNullableNumber(val) {
+  if (val === undefined || val === null || val === '') return null;
+  const num = Number(val);
+  return Number.isFinite(num) ? num : null;
+}
+
 router.get('/', authenticateToken, async (req, res) => {
   try {
     const db = await getDb();
-    const user = db.get('SELECT id, email, name FROM users WHERE id = $id', { $id: req.user.id });
-    const profile = db.get('SELECT * FROM user_profiles WHERE user_id = $id', { $id: req.user.id }) || {};
-    const goals = db.get('SELECT * FROM nutrition_goals WHERE user_id = $id', { $id: req.user.id }) || {};
-    const prefs = db.query('SELECT preference FROM dietary_preferences WHERE user_id = $id', { $id: req.user.id });
-    const allergens = db.query('SELECT allergen, severity FROM allergens WHERE user_id = $id', { $id: req.user.id });
+    const user = await db.get('SELECT id, email, name FROM users WHERE id = $id', { $id: req.user.id });
+    const profile = (await db.get('SELECT * FROM user_profiles WHERE user_id = $id', { $id: req.user.id })) || {};
+    const goals = (await db.get('SELECT * FROM nutrition_goals WHERE user_id = $id', { $id: req.user.id })) || {};
+    const prefs = await db.query('SELECT preference FROM dietary_preferences WHERE user_id = $id', { $id: req.user.id });
+    const allergens = await db.query('SELECT allergen, severity FROM allergens WHERE user_id = $id', { $id: req.user.id });
 
     res.json({
       user,
@@ -32,10 +38,10 @@ router.put('/', authenticateToken, async (req, res) => {
     const db = await getDb();
 
     if (name) {
-      db.run('UPDATE users SET name = $name WHERE id = $id', { $name: name, $id: req.user.id });
+      await db.run('UPDATE users SET name = $name WHERE id = $id', { $name: name, $id: req.user.id });
     }
 
-    db.run(
+    await db.run(
       `UPDATE user_profiles SET
         age = COALESCE($age, age),
         height_cm = COALESCE($height, height_cm),
@@ -43,15 +49,15 @@ router.put('/', authenticateToken, async (req, res) => {
         activity_level = COALESCE($activity, activity_level)
        WHERE user_id = $id`,
       {
-        $age: age || null,
-        $height: height_cm || null,
-        $weight: weight_kg || null,
+        $age: toNullableNumber(age),
+        $height: toNullableNumber(height_cm),
+        $weight: toNullableNumber(weight_kg),
         $activity: activity_level || null,
         $id: req.user.id
       }
     );
 
-    db.run(
+    await db.run(
       `UPDATE nutrition_goals SET
         daily_calories = COALESCE($cals, daily_calories),
         protein_g = COALESCE($protein, protein_g),
@@ -60,19 +66,19 @@ router.put('/', authenticateToken, async (req, res) => {
         water_ml = COALESCE($water, water_ml)
        WHERE user_id = $id`,
       {
-        $cals: daily_calories || null,
-        $protein: protein_g || null,
-        $carbs: carbs_g || null,
-        $fat: fat_g || null,
-        $water: water_ml || null,
+        $cals: toNullableNumber(daily_calories),
+        $protein: toNullableNumber(protein_g),
+        $carbs: toNullableNumber(carbs_g),
+        $fat: toNullableNumber(fat_g),
+        $water: toNullableNumber(water_ml),
         $id: req.user.id
       }
     );
 
     if (Array.isArray(preferences)) {
-      db.run('DELETE FROM dietary_preferences WHERE user_id = $id', { $id: req.user.id });
+      await db.run('DELETE FROM dietary_preferences WHERE user_id = $id', { $id: req.user.id });
       for (const pref of preferences) {
-        db.run('INSERT INTO dietary_preferences (id, user_id, preference) VALUES ($id, $uid, $pref)', {
+        await db.run('INSERT INTO dietary_preferences (id, user_id, preference) VALUES ($id, $uid, $pref)', {
           $id: uuidv4(),
           $uid: req.user.id,
           $pref: pref
@@ -81,9 +87,9 @@ router.put('/', authenticateToken, async (req, res) => {
     }
 
     if (Array.isArray(allergens)) {
-      db.run('DELETE FROM allergens WHERE user_id = $id', { $id: req.user.id });
+      await db.run('DELETE FROM allergens WHERE user_id = $id', { $id: req.user.id });
       for (const a of allergens) {
-        db.run('INSERT INTO allergens (id, user_id, allergen, severity) VALUES ($id, $uid, $allergen, $sev)', {
+        await db.run('INSERT INTO allergens (id, user_id, allergen, severity) VALUES ($id, $uid, $allergen, $sev)', {
           $id: uuidv4(),
           $uid: req.user.id,
           $allergen: typeof a === 'string' ? a : a.allergen,
@@ -99,4 +105,3 @@ router.put('/', authenticateToken, async (req, res) => {
 });
 
 export default router;
-

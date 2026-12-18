@@ -1,58 +1,192 @@
 import initSqlJs from 'sql.js';
+import pg from 'pg';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const DB_FILE = process.env.DB_PATH || path.join(__dirname, '..', '..', 'data', 'lensbite.db');
+const BUNDLED_DB = path.join(__dirname, '..', '..', 'data', 'lensbite.db');
 
-const dataDir = path.dirname(DB_FILE);
-if (!fs.existsSync(dataDir)) {
-  fs.mkdirSync(dataDir, { recursive: true });
-}
+// Keep DATE ('YYYY-MM-DD') and COUNT/BIGINT consistent with SQLite output
+pg.types.setTypeParser(1082, val => val);
+pg.types.setTypeParser(20, val => parseInt(val, 10));
 
 let dbInstance = null;
 
-export async function getDb() {
-  if (dbInstance) return dbInstance;
+/**
+ * Converts SQLite-style named parameters ($uid) to PostgreSQL positional parameters ($1, $2, ...),
+ * skipping single-quoted SQL string literals.
+ */
+export function convertNamedParams(sql, params = {}) {
+  const values = [];
+  const nameToIndex = new Map();
+  let result = '';
+  let i = 0;
 
-  const SQL = await initSqlJs();
-  let buffer = null;
-  if (fs.existsSync(DB_FILE)) {
+  while (i < sql.length) {
+    const ch = sql[i];
+
+    // Skip single-quoted string literals (handling escaped '')
+    if (ch === "'") {
+      result += ch;
+      i++;
+      while (i < sql.length) {
+        result += sql[i];
+        if (sql[i] === "'") {
+          if (sql[i + 1] === "'") {
+            i++;
+            result += sql[i];
+          } else {
+            i++;
+            break;
+          }
+        }
+        i++;
+      }
+      continue;
+    }
+
+    if (ch === '$' && /[A-Za-z_]/.test(sql[i + 1] || '')) {
+      let j = i + 1;
+      while (j < sql.length && /[A-Za-z0-9_]/.test(sql[j])) {
+        j++;
+      }
+      const rawName = sql.slice(i, j); // e.g. "$uid"
+      const bareName = rawName.slice(1); // e.g. "uid"
+
+      if (!nameToIndex.has(rawName)) {
+        const val = rawName in params ? params[rawName] : params[bareName];
+        values.push(val === undefined ? null : val);
+        nameToIndex.set(rawName, values.length);
+      }
+
+      result += `$${nameToIndex.get(rawName)}`;
+      i = j;
+      continue;
+    }
+
+    result += ch;
+    i++;
+  }
+
+  return { text: result, values };
+}
+
+function createPostgresAdapter(connectionString) {
+  const isLocal =
+    connectionString.includes('localhost') ||
+    connectionString.includes('127.0.0.1') ||
+    connectionString.includes('sslmode=disable');
+
+  const pool = new pg.Pool({
+    connectionString,
+    ssl: isLocal ? false : { rejectUnauthorized: false },
+    max: 5,
+    idleTimeoutMillis: 15000,
+    connectionTimeoutMillis: 10000
+  });
+
+  return {
+    dialect: 'postgres',
+    pool,
+
+    async exec(sql) {
+      await pool.query(sql);
+    },
+
+    async run(sql, params = {}) {
+      const { text, values } = convertNamedParams(sql, params);
+      await pool.query(text, values);
+      return { success: true };
+    },
+
+    async get(sql, params = {}) {
+      const { text, values } = convertNamedParams(sql, params);
+      const res = await pool.query(text, values);
+      return res.rows[0] || null;
+    },
+
+    async query(sql, params = {}) {
+      const { text, values } = convertNamedParams(sql, params);
+      const res = await pool.query(text, values);
+      return res.rows;
+    },
+
+    async close() {
+      await pool.end();
+    }
+  };
+}
+
+async function createSqliteAdapter() {
+  const isVercel = Boolean(process.env.VERCEL);
+  const dbFile = isVercel
+    ? '/tmp/lensbite.db'
+    : process.env.DB_PATH || BUNDLED_DB;
+
+  const dataDir = path.dirname(dbFile);
+  if (!fs.existsSync(dataDir)) {
+    fs.mkdirSync(dataDir, { recursive: true });
+  }
+
+  if (isVercel && !fs.existsSync(dbFile) && fs.existsSync(BUNDLED_DB)) {
     try {
-      buffer = fs.readFileSync(DB_FILE);
+      fs.copyFileSync(BUNDLED_DB, dbFile);
+    } catch {
+      // Fresh /tmp db will be initialized cleanly
+    }
+  }
+
+  if (isVercel) {
+    console.warn(
+      '[LensBite] WARNING: DATABASE_URL is not configured. Using ephemeral /tmp SQLite storage on Vercel; set DATABASE_URL (Neon/Supabase PostgreSQL) for persistent production storage.'
+    );
+  }
+
+  // Locate wasm cleanly across local & Vercel serverless bundling
+  const wasmPath = path.join(__dirname, '..', '..', 'node_modules', 'sql.js', 'dist', 'sql-wasm.wasm');
+  const SQL = await initSqlJs(
+    fs.existsSync(wasmPath) ? { locateFile: () => wasmPath } : undefined
+  );
+
+  let buffer = null;
+  if (fs.existsSync(dbFile)) {
+    try {
+      buffer = fs.readFileSync(dbFile);
     } catch {
       buffer = null;
     }
   }
 
   const rawDb = buffer ? new SQL.Database(buffer) : new SQL.Database();
+  rawDb.run('PRAGMA foreign_keys = ON;');
 
   const persist = () => {
     try {
       const data = rawDb.export();
-      fs.writeFileSync(DB_FILE, Buffer.from(data));
+      fs.writeFileSync(dbFile, Buffer.from(data));
     } catch (err) {
-      console.error('Failed to persist database:', err.message);
+      console.error('Failed to persist SQLite database:', err.message);
     }
   };
 
-  dbInstance = {
+  return {
+    dialect: 'sqlite',
     raw: rawDb,
     persist,
 
-    exec(sql) {
+    async exec(sql) {
       rawDb.run(sql);
       persist();
     },
 
-    run(sql, params = {}) {
+    async run(sql, params = {}) {
       rawDb.run(sql, params);
       persist();
       return { success: true };
     },
 
-    get(sql, params = {}) {
+    async get(sql, params = {}) {
       const stmt = rawDb.prepare(sql);
       stmt.bind(params);
       if (stmt.step()) {
@@ -64,7 +198,7 @@ export async function getDb() {
       return null;
     },
 
-    query(sql, params = {}) {
+    async query(sql, params = {}) {
       const stmt = rawDb.prepare(sql);
       stmt.bind(params);
       const rows = [];
@@ -73,10 +207,29 @@ export async function getDb() {
       }
       stmt.free();
       return rows;
+    },
+
+    async close() {
+      rawDb.close();
     }
   };
+}
+
+export async function getDb() {
+  if (dbInstance) return dbInstance;
+
+  const pgUrl = process.env.DATABASE_URL || process.env.POSTGRES_URL;
+  if (pgUrl && pgUrl.trim()) {
+    dbInstance = createPostgresAdapter(pgUrl.trim());
+  } else {
+    dbInstance = await createSqliteAdapter();
+  }
 
   return dbInstance;
+}
+
+export function resetDbInstance() {
+  dbInstance = null;
 }
 
 export default { getDb };
