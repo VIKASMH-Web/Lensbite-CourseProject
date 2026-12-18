@@ -6,8 +6,15 @@ export default defineConfig({
   plugins: [react()],
   server: {
     port: 3000,
-    host: '0.0.0.0',
+    host: true,
     allowedHosts: true,
+    watch: {
+      ignored: [
+        '**/public/assets/sequences/**',
+        '**/public/vendor/**',
+        '**/dist/**'
+      ]
+    },
     proxy: {
       '/api': {
         target: 'http://localhost:5050',
