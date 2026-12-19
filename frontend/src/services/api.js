@@ -45,6 +45,8 @@ async function apiFetch(endpoint, options = {}) {
   if (!res.ok) {
     const err = new Error(data.error || `Request failed (${res.status})`);
     err.status = res.status;
+    err.code = data.code || null;
+    err.details = data.details || null;
     throw err;
   }
 
@@ -135,6 +137,9 @@ export const api = {
       if (query) params.append('search', query);
       if (category) params.append('category', category);
       return apiFetch(`/foods?${params.toString()}`);
+    },
+    scanStatus() {
+      return apiFetch('/foods/scan-status');
     },
     scanImage(formData) {
       return apiFetch('/foods/scan', {

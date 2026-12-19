@@ -3,14 +3,61 @@ import multer from 'multer';
 import { v4 as uuidv4 } from 'uuid';
 import { getDb } from '../db/connection.js';
 import { authenticateToken } from '../middleware/auth.js';
+import {
+  analyzeFoodImage,
+  getConfiguredVisionProviders,
+  MAX_IMAGE_BYTES,
+  VisionServiceError,
+} from '../services/visionService.js';
+import { enrichDetectedFoodsNutrition } from '../services/nutritionService.js';
 
 const router = express.Router();
 
 // Use memoryStorage so image uploads never hit read-only deployment filesystems on Vercel
 const upload = multer({
   storage: multer.memoryStorage(),
-  limits: { fileSize: 10 * 1024 * 1024 }
+  limits: { fileSize: MAX_IMAGE_BYTES },
+  fileFilter: (req, file, cb) => {
+    const allowed = [
+      'image/jpeg',
+      'image/jpg',
+      'image/png',
+      'image/webp',
+      'image/gif',
+      'image/heic',
+      'image/heif',
+    ];
+    if (!file.mimetype || allowed.includes(file.mimetype.toLowerCase())) {
+      cb(null, true);
+    } else {
+      cb(
+        new VisionServiceError(
+          `Unsupported image format (${file.mimetype}). Please upload a JPG, PNG, WebP, GIF, or HEIC photo.`,
+          { status: 400, code: 'INVALID_IMAGE' }
+        )
+      );
+    }
+  },
 });
+
+function handleImageUpload(req, res, next) {
+  upload.single('image')(req, res, (err) => {
+    if (!err) return next();
+    if (err instanceof multer.MulterError) {
+      if (err.code === 'LIMIT_FILE_SIZE') {
+        return res.status(400).json({
+          error: 'Image file is too large. Maximum allowed size is 10 MB.',
+          code: 'IMAGE_TOO_LARGE',
+        });
+      }
+      return res.status(400).json({ error: err.message, code: 'UPLOAD_ERROR' });
+    }
+    if (err instanceof VisionServiceError) {
+      return res.status(err.status).json({ error: err.message, code: err.code });
+    }
+    return res.status(400).json({ error: err.message || 'Invalid image upload', code: 'UPLOAD_ERROR' });
+  });
+}
 
 // Search foods
 router.get('/', authenticateToken, async (req, res) => {
@@ -92,67 +139,75 @@ router.post('/barcode', authenticateToken, async (req, res) => {
   }
 });
 
-// AI Food Image Scan
-router.post('/scan', authenticateToken, upload.single('image'), async (req, res) => {
+// Check Vision AI readiness (never exposes API keys)
+router.get('/scan-status', authenticateToken, (req, res) => {
+  const providers = getConfiguredVisionProviders().map((p) => p.name);
+  res.json({
+    configured: providers.length > 0,
+    providers,
+    primary_provider: providers[0] || null,
+    setup_hint:
+      providers.length === 0
+        ? 'Set GEMINI_API_KEY in backend/.env (free tier available at https://aistudio.google.com/apikey) to enable live Vision AI scanning.'
+        : null,
+  });
+});
+
+// Real AI Food Image Scan
+router.post('/scan', authenticateToken, handleImageUpload, async (req, res) => {
   try {
-    const isSignatureBowl =
-      req.body?.isSignatureBowl ||
-      (req.file && (req.file.originalname.includes('frame') || req.file.originalname.includes('bowl')));
-
-    let detectedIngredients = [];
-    let mealSummary = {};
-
-    if (isSignatureBowl || Math.random() > 0.3) {
-      detectedIngredients = [
-        { name: 'Sliced Avocado', portion: '1/2 medium (75g)', calories: 120, protein_g: 1.5, carbs_g: 6.8, fat_g: 11.2, confidence: 0.98 },
-        { name: 'Soft-Boiled Eggs', portion: '2 halves (50g)', calories: 78, protein_g: 6.3, carbs_g: 0.6, fat_g: 5.3, confidence: 0.99 },
-        { name: 'Cooked Quinoa', portion: '1/2 cup (92g)', calories: 111, protein_g: 4.1, carbs_g: 19.7, fat_g: 1.8, confidence: 0.95 },
-        { name: 'Cherry Tomatoes', portion: '4 halves (40g)', calories: 18, protein_g: 0.8, carbs_g: 3.9, fat_g: 0.2, confidence: 0.96 },
-        { name: 'Fresh Baby Spinach', portion: '1 cup (30g)', calories: 7, protein_g: 0.9, carbs_g: 1.1, fat_g: 0.1, confidence: 0.92 }
-      ];
-
-      mealSummary = {
-        name: 'Signature Quinoa Wellness Bowl',
-        total_calories: 334,
-        total_protein_g: 13.6,
-        total_carbs_g: 32.1,
-        total_fat_g: 18.6,
-        serving_size: '1 bowl (287g)',
-        health_score: 96,
-        glycemic_index: 'Low',
-        dietary_flags: ['High Fiber', 'Vegetarian', 'Gluten Free']
-      };
-    } else {
-      detectedIngredients = [
-        { name: 'Grilled Herb Chicken', portion: '100g', calories: 165, protein_g: 31, carbs_g: 0, fat_g: 3.6, confidence: 0.94 },
-        { name: 'Steamed Sweet Potato', portion: '100g', calories: 90, protein_g: 2, carbs_g: 20.7, fat_g: 0.15, confidence: 0.92 },
-        { name: 'Steamed Broccoli', portion: '80g', calories: 28, protein_g: 2.3, carbs_g: 5.4, fat_g: 0.3, confidence: 0.97 }
-      ];
-
-      mealSummary = {
-        name: 'Lean Grilled Chicken & Greens',
-        total_calories: 283,
-        total_protein_g: 35.3,
-        total_carbs_g: 26.1,
-        total_fat_g: 4.05,
-        serving_size: '1 plate (280g)',
-        health_score: 94,
-        glycemic_index: 'Low',
-        dietary_flags: ['High Protein', 'Gluten Free', 'Low Fat']
-      };
+    if (!req.file) {
+      return res.status(400).json({
+        error: 'No food image was uploaded. Select a photo or capture one with your camera.',
+        code: 'NO_IMAGE_UPLOADED',
+      });
     }
+
+    const mealHint = typeof req.body?.mealHint === 'string' ? req.body.mealHint.slice(0, 120) : '';
+    const visionResult = await analyzeFoodImage({
+      buffer: req.file.buffer,
+      mimetype: req.file.mimetype,
+      mealHint,
+    });
+
+    const enriched = await enrichDetectedFoodsNutrition(visionResult);
 
     res.json({
       success: true,
-      mode: 'LensBite AI Vision v2.4 (Active Analysis)',
-      meal: mealSummary,
-      ingredients: detectedIngredients,
-      image_path: '/assets/food/hero-plate.jpg',
-      timestamp: new Date().toISOString()
+      mode: `LensBite Vision AI (${enriched.provider} · ${enriched.model})`,
+      provider: enriched.provider,
+      model: enriched.model,
+      cuisine: enriched.cuisine,
+      cooking_style: enriched.cooking_style,
+      dietary_flags: enriched.dietary_flags,
+      is_estimate: enriched.is_estimate,
+      nutrition_disclaimer: enriched.nutrition_disclaimer,
+      meal: {
+        ...enriched.meal,
+        total_calories: enriched.meal.calories,
+        total_protein_g: enriched.meal.protein_g,
+        total_carbs_g: enriched.meal.carbs_g,
+        total_fat_g: enriched.meal.fat_g,
+        total_fiber_g: enriched.meal.fiber_g,
+        serving_size: `${enriched.meal.total_grams}g (est. combined)`,
+      },
+      items: enriched.items,
+      ingredients: enriched.items,
+      timestamp: new Date().toISOString(),
     });
   } catch (err) {
-    console.error('Scan error:', err);
-    res.status(500).json({ error: 'Vision analysis failed' });
+    if (err instanceof VisionServiceError) {
+      return res.status(err.status).json({
+        error: err.message,
+        code: err.code,
+        details: err.details || undefined,
+      });
+    }
+    console.error('Scan error:', err.message);
+    res.status(500).json({
+      error: 'Unexpected error while analysing food image.',
+      code: 'SCAN_INTERNAL_ERROR',
+    });
   }
 });
 
