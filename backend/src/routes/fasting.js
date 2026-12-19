@@ -46,7 +46,7 @@ router.get('/', authenticateToken, async (req, res) => {
 
 router.post('/start', authenticateToken, async (req, res) => {
   try {
-    const { schedule_type, target_hours } = req.body;
+    const { schedule_type, target_hours, notes } = req.body;
     const db = await getDb();
 
     await db.run(
@@ -59,14 +59,15 @@ router.post('/start', authenticateToken, async (req, res) => {
     const hours = target_hours || (schedule_type === '18:6' ? 18 : schedule_type === '20:4' ? 20 : 16);
 
     await db.run(
-      `INSERT INTO fasting_sessions (id, user_id, schedule_type, start_time, target_hours, status)
-       VALUES ($id, $uid, $type, $start, $hours, 'active')`,
+      `INSERT INTO fasting_sessions (id, user_id, schedule_type, start_time, target_hours, status, notes)
+       VALUES ($id, $uid, $type, $start, $hours, 'active', $notes)`,
       {
         $id: id,
         $uid: req.user.id,
         $type: schedule_type || '16:8',
         $start: startTime,
-        $hours: hours
+        $hours: hours,
+        $notes: notes || ''
       }
     );
 
@@ -107,9 +108,62 @@ router.post('/end', authenticateToken, async (req, res) => {
     );
 
     res.json({
+      id: active.id,
       message: 'Fasting session completed',
       actual_hours: actualHours
     });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+router.put('/:id', authenticateToken, async (req, res) => {
+  try {
+    const db = await getDb();
+    const existing = await db.get('SELECT * FROM fasting_sessions WHERE id = $id AND user_id = $uid', {
+      $id: req.params.id,
+      $uid: req.user.id
+    });
+    if (!existing) return res.status(404).json({ error: 'Fasting session not found' });
+
+    const { schedule_type, target_hours, notes, status } = req.body;
+    await db.run(
+      `UPDATE fasting_sessions SET
+         schedule_type = $type,
+         target_hours = $hours,
+         notes = $notes,
+         status = $status
+       WHERE id = $id AND user_id = $uid`,
+      {
+        $type: schedule_type || existing.schedule_type,
+        $hours: target_hours !== undefined ? Number(target_hours) : existing.target_hours,
+        $notes: notes !== undefined ? notes : existing.notes,
+        $status: status || existing.status,
+        $id: req.params.id,
+        $uid: req.user.id
+      }
+    );
+
+    res.json({ id: req.params.id, message: 'Fasting session updated' });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+router.delete('/:id', authenticateToken, async (req, res) => {
+  try {
+    const db = await getDb();
+    const existing = await db.get('SELECT id FROM fasting_sessions WHERE id = $id AND user_id = $uid', {
+      $id: req.params.id,
+      $uid: req.user.id
+    });
+    if (!existing) return res.status(404).json({ error: 'Fasting session not found' });
+
+    await db.run('DELETE FROM fasting_sessions WHERE id = $id AND user_id = $uid', {
+      $id: req.params.id,
+      $uid: req.user.id
+    });
+    res.json({ message: 'Fasting session deleted' });
   } catch (err) {
     res.status(500).json({ error: err.message });
   }

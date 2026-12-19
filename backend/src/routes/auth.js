@@ -145,4 +145,27 @@ router.get('/me', authenticateToken, async (req, res) => {
   }
 });
 
+// Delete authenticated user account (cascades profile, goals, meals, hydration, fasting, etc.)
+router.delete('/account', authenticateToken, async (req, res) => {
+  try {
+    const authHeader = req.headers['authorization'];
+    const token = authHeader && authHeader.split(' ')[1];
+    if (!token || token === 'null' || token === 'undefined') {
+      return res.status(401).json({ error: 'Authentication token required to delete account' });
+    }
+
+    const db = await getDb();
+    const existing = await db.get('SELECT id FROM users WHERE id = $id', { $id: req.user.id });
+    if (!existing) {
+      return res.status(404).json({ error: 'User account not found' });
+    }
+
+    await db.run('DELETE FROM users WHERE id = $id', { $id: req.user.id });
+    res.json({ message: 'User account deleted successfully' });
+  } catch (err) {
+    console.error('Delete account error:', err);
+    res.status(500).json({ error: 'Failed to delete user account' });
+  }
+});
+
 export default router;

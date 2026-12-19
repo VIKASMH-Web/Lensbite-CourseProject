@@ -58,6 +58,28 @@ async function updateDailyAggregate(db, userId, date) {
   }
 }
 
+async function insertMealItems(db, mealId, items) {
+  for (const item of items) {
+    await db.run(
+      `INSERT INTO meal_items (id, meal_id, food_item_id, food_name, quantity, serving_size, calories, protein_g, carbs_g, fat_g, fiber_g)
+       VALUES ($id, $mid, $fid, $name, $qty, $srv, $cal, $p, $c, $f, $fib)`,
+      {
+        $id: uuidv4(),
+        $mid: mealId,
+        $fid: item.food_item_id || null,
+        $name: item.food_name || item.name || 'Food item',
+        $qty: item.quantity || 1,
+        $srv: item.serving_size || '1 serving',
+        $cal: item.calories || 0,
+        $p: item.protein_g || 0,
+        $c: item.carbs_g || 0,
+        $f: item.fat_g || 0,
+        $fib: item.fiber_g || 0
+      }
+    );
+  }
+}
+
 // Get meals
 router.get('/', authenticateToken, async (req, res) => {
   try {
@@ -129,25 +151,7 @@ router.post('/', authenticateToken, async (req, res) => {
     );
 
     if (Array.isArray(items)) {
-      for (const item of items) {
-        await db.run(
-          `INSERT INTO meal_items (id, meal_id, food_item_id, food_name, quantity, serving_size, calories, protein_g, carbs_g, fat_g, fiber_g)
-           VALUES ($id, $mid, $fid, $name, $qty, $srv, $cal, $p, $c, $f, $fib)`,
-          {
-            $id: uuidv4(),
-            $mid: mealId,
-            $fid: item.food_item_id || null,
-            $name: item.food_name || item.name || 'Food item',
-            $qty: item.quantity || 1,
-            $srv: item.serving_size || '1 serving',
-            $cal: item.calories || 0,
-            $p: item.protein_g || 0,
-            $c: item.carbs_g || 0,
-            $f: item.fat_g || 0,
-            $fib: item.fiber_g || 0
-          }
-        );
-      }
+      await insertMealItems(db, mealId, items);
     }
 
     await updateDailyAggregate(db, req.user.id, meal_date);
@@ -155,6 +159,54 @@ router.post('/', authenticateToken, async (req, res) => {
     res.status(201).json({ id: mealId, message: 'Meal logged successfully' });
   } catch (err) {
     console.error('Create meal error:', err);
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// Update meal
+router.put('/:id', authenticateToken, async (req, res) => {
+  try {
+    const db = await getDb();
+    const existing = await db.get('SELECT * FROM meals WHERE id = $id AND user_id = $uid', {
+      $id: req.params.id,
+      $uid: req.user.id
+    });
+    if (!existing) return res.status(404).json({ error: 'Meal not found' });
+
+    const { meal_type, meal_date, notes, image_url, items } = req.body;
+    const nextDate = meal_date || existing.meal_date;
+
+    await db.run(
+      `UPDATE meals SET
+         meal_type = $type,
+         meal_date = $date,
+         notes = $notes,
+         image_url = $img,
+         updated_at = CURRENT_TIMESTAMP
+       WHERE id = $id AND user_id = $uid`,
+      {
+        $type: meal_type || existing.meal_type,
+        $date: nextDate,
+        $notes: notes !== undefined ? notes : existing.notes,
+        $img: image_url !== undefined ? image_url : existing.image_url,
+        $id: req.params.id,
+        $uid: req.user.id
+      }
+    );
+
+    if (Array.isArray(items)) {
+      await db.run('DELETE FROM meal_items WHERE meal_id = $mid', { $mid: req.params.id });
+      await insertMealItems(db, req.params.id, items);
+    }
+
+    await updateDailyAggregate(db, req.user.id, existing.meal_date);
+    if (nextDate !== existing.meal_date) {
+      await updateDailyAggregate(db, req.user.id, nextDate);
+    }
+
+    res.json({ id: req.params.id, message: 'Meal updated successfully' });
+  } catch (err) {
+    console.error('Update meal error:', err);
     res.status(500).json({ error: err.message });
   }
 });

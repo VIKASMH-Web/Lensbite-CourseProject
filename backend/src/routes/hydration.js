@@ -62,9 +62,51 @@ router.post('/', authenticateToken, async (req, res) => {
   }
 });
 
+router.put('/:id', authenticateToken, async (req, res) => {
+  try {
+    const db = await getDb();
+    const existing = await db.get('SELECT * FROM hydration_records WHERE id = $id AND user_id = $uid', {
+      $id: req.params.id,
+      $uid: req.user.id
+    });
+    if (!existing) return res.status(404).json({ error: 'Hydration entry not found' });
+
+    const { amount_ml, record_date, record_time } = req.body;
+    const nextAmount = amount_ml !== undefined ? parseInt(amount_ml, 10) : existing.amount_ml;
+    if (!Number.isFinite(nextAmount) || nextAmount <= 0) {
+      return res.status(400).json({ error: 'Valid water amount (ml) required' });
+    }
+
+    await db.run(
+      `UPDATE hydration_records SET
+         amount_ml = $amt,
+         record_date = $date,
+         record_time = $time
+       WHERE id = $id AND user_id = $uid`,
+      {
+        $amt: nextAmount,
+        $date: record_date || existing.record_date,
+        $time: record_time !== undefined ? record_time : existing.record_time,
+        $id: req.params.id,
+        $uid: req.user.id
+      }
+    );
+
+    res.json({ id: req.params.id, message: 'Hydration entry updated' });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
 router.delete('/:id', authenticateToken, async (req, res) => {
   try {
     const db = await getDb();
+    const existing = await db.get('SELECT id FROM hydration_records WHERE id = $id AND user_id = $uid', {
+      $id: req.params.id,
+      $uid: req.user.id
+    });
+    if (!existing) return res.status(404).json({ error: 'Hydration entry not found' });
+
     await db.run('DELETE FROM hydration_records WHERE id = $id AND user_id = $uid', { $id: req.params.id, $uid: req.user.id });
     res.json({ message: 'Hydration entry deleted' });
   } catch (err) {

@@ -1,6 +1,7 @@
 import express from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
+import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { initializeDatabase } from './db/init.js';
@@ -16,9 +17,12 @@ import recipeRoutes from './routes/recipes.js';
 import nutritionRoutes from './routes/nutrition.js';
 import reportRoutes from './routes/reports.js';
 
-dotenv.config();
-
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const envPath = path.join(__dirname, '..', '.env');
+if (fs.existsSync(envPath)) {
+  dotenv.config({ path: envPath });
+}
+
 const app = express();
 const PORT = process.env.PORT || 5050;
 
@@ -41,7 +45,6 @@ const allowedOrigins = parseAllowedOrigins();
 
 const corsOptions = {
   origin(origin, callback) {
-    // Allow non-browser / same-origin / server-to-server requests
     if (!origin) return callback(null, true);
 
     const normalized = origin.replace(/\/+$/, '');
@@ -49,7 +52,6 @@ const corsOptions = {
       return callback(null, true);
     }
 
-    // Allow Vercel preview & production subdomains unless explicitly disabled
     if (process.env.ALLOW_VERCEL_ORIGINS !== 'false' && /^https:\/\/[a-z0-9-]+\.vercel\.app$/i.test(normalized)) {
       return callback(null, true);
     }
@@ -78,24 +80,32 @@ app.get('/', (req, res) => {
   });
 });
 
-// Health endpoint (verifies database readiness without crashing if DB isn't configured yet)
+// Health endpoint — executes a real database probe query before reporting connected
 app.get('/api/health', async (req, res) => {
   try {
     await initializeDatabase();
     const db = await getDb();
-    res.json({
-      status: 'online',
+    const probe = await db.get('SELECT 1 AS ok');
+    const isConnected = Boolean(probe && Number(probe.ok) === 1);
+
+    res.status(isConnected ? 200 : 503).json({
       app: 'LensBite API Server',
+      status: isConnected ? 'online' : 'degraded',
       version: '1.0.0',
       database: db.dialect,
+      databaseStatus: isConnected ? 'connected' : 'disconnected',
+      postgresReachable: db.dialect === 'postgres' && isConnected,
       persistent: db.dialect === 'postgres' || !process.env.VERCEL,
       timestamp: new Date().toISOString()
     });
   } catch (err) {
-    console.error('Health check database error:', err);
+    console.error('Health check database error:', err.message);
     res.status(503).json({
-      status: 'degraded',
       app: 'LensBite API Server',
+      status: 'degraded',
+      database: process.env.DATABASE_URL || process.env.POSTGRES_URL ? 'postgres' : 'sqlite',
+      databaseStatus: 'disconnected',
+      postgresReachable: false,
       error: 'Database connection failed',
       timestamp: new Date().toISOString()
     });
@@ -108,7 +118,7 @@ app.use('/api', async (req, res, next) => {
     await initializeDatabase();
     next();
   } catch (err) {
-    console.error('Database initialization error:', err);
+    console.error('Database initialization error:', err.message);
     res.status(503).json({ error: 'Database unavailable. Verify DATABASE_URL configuration.' });
   }
 });
@@ -138,8 +148,11 @@ app.use((err, req, res, next) => {
   res.status(err?.status || 500).json({ error: err?.message || 'Internal server error' });
 });
 
-// Start persistent HTTP listener only outside Vercel serverless environment
-if (!process.env.VERCEL && !process.env.NOW_REGION) {
+// Start persistent HTTP listener only when run directly (not imported by Vercel/tests)
+const isDirectRun =
+  Boolean(process.argv[1]) && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+
+if (isDirectRun && !process.env.VERCEL && !process.env.NOW_REGION) {
   initializeDatabase()
     .then(() => {
       app.listen(PORT, () => {

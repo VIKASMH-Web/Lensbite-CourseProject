@@ -1,3 +1,4 @@
+import dotenv from 'dotenv';
 import initSqlJs from 'sql.js';
 import pg from 'pg';
 import fs from 'fs';
@@ -5,6 +6,11 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ENV_PATH = path.join(__dirname, '..', '..', '.env');
+if (fs.existsSync(ENV_PATH)) {
+  dotenv.config({ path: ENV_PATH });
+}
+
 const BUNDLED_DB = path.join(__dirname, '..', '..', 'data', 'lensbite.db');
 
 // Keep DATE ('YYYY-MM-DD') and COUNT/BIGINT consistent with SQLite output
@@ -86,6 +92,10 @@ function createPostgresAdapter(connectionString) {
     connectionTimeoutMillis: 10000
   });
 
+  pool.on('error', err => {
+    console.error('[LensBite PostgreSQL] Unexpected idle client error:', err.message);
+  });
+
   return {
     dialect: 'postgres',
     pool,
@@ -120,9 +130,12 @@ function createPostgresAdapter(connectionString) {
 
 async function createSqliteAdapter() {
   const isVercel = Boolean(process.env.VERCEL);
-  const dbFile = isVercel
-    ? '/tmp/lensbite.db'
-    : process.env.DB_PATH || BUNDLED_DB;
+  const envDbPath = process.env.DB_PATH
+    ? path.isAbsolute(process.env.DB_PATH)
+      ? process.env.DB_PATH
+      : path.resolve(path.join(__dirname, '..', '..'), process.env.DB_PATH)
+    : BUNDLED_DB;
+  const dbFile = isVercel ? '/tmp/lensbite.db' : envDbPath;
 
   const dataDir = path.dirname(dbFile);
   if (!fs.existsSync(dataDir)) {

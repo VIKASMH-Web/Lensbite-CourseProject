@@ -142,6 +142,75 @@ router.post('/', authenticateToken, async (req, res) => {
   }
 });
 
+router.put('/:id', authenticateToken, async (req, res) => {
+  try {
+    const db = await getDb();
+    const existing = await db.get('SELECT * FROM recipes WHERE id = $id AND user_id = $uid', {
+      $id: req.params.id,
+      $uid: req.user.id
+    });
+    if (!existing) return res.status(404).json({ error: 'Recipe not found or not owned by user' });
+
+    const { name, description, prep_time_min, cook_time_min, servings, total_calories, total_protein_g, total_carbs_g, total_fat_g, instructions, category, dietary_tags } = req.body;
+    await db.run(
+      `UPDATE recipes SET
+         name = $name,
+         description = $desc,
+         prep_time_min = $prep,
+         cook_time_min = $cook,
+         servings = $serv,
+         total_calories = $cals,
+         total_protein_g = $prot,
+         total_carbs_g = $carbs,
+         total_fat_g = $fat,
+         instructions = $inst,
+         category = $cat,
+         dietary_tags = $tags,
+         updated_at = CURRENT_TIMESTAMP
+       WHERE id = $id AND user_id = $uid`,
+      {
+        $name: name || existing.name,
+        $desc: description !== undefined ? description : existing.description,
+        $prep: prep_time_min !== undefined ? prep_time_min : existing.prep_time_min,
+        $cook: cook_time_min !== undefined ? cook_time_min : existing.cook_time_min,
+        $serv: servings !== undefined ? servings : existing.servings,
+        $cals: total_calories !== undefined ? total_calories : existing.total_calories,
+        $prot: total_protein_g !== undefined ? total_protein_g : existing.total_protein_g,
+        $carbs: total_carbs_g !== undefined ? total_carbs_g : existing.total_carbs_g,
+        $fat: total_fat_g !== undefined ? total_fat_g : existing.total_fat_g,
+        $inst: instructions !== undefined ? instructions : existing.instructions,
+        $cat: category || existing.category,
+        $tags: dietary_tags !== undefined ? dietary_tags : existing.dietary_tags,
+        $id: req.params.id,
+        $uid: req.user.id
+      }
+    );
+
+    res.json({ id: req.params.id, message: 'Recipe updated successfully' });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+router.delete('/:id', authenticateToken, async (req, res) => {
+  try {
+    const db = await getDb();
+    const existing = await db.get('SELECT id FROM recipes WHERE id = $id AND user_id = $uid', {
+      $id: req.params.id,
+      $uid: req.user.id
+    });
+    if (!existing) return res.status(404).json({ error: 'Recipe not found or not owned by user' });
+
+    await db.run('DELETE FROM recipes WHERE id = $id AND user_id = $uid', {
+      $id: req.params.id,
+      $uid: req.user.id
+    });
+    res.json({ message: 'Recipe deleted successfully' });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
 router.post('/:id/bookmark', authenticateToken, async (req, res) => {
   try {
     const db = await getDb();

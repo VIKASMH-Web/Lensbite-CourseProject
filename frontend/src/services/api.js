@@ -109,6 +109,11 @@ export const api = {
     },
     me() {
       return apiFetch('/auth/me');
+    },
+    deleteAccount() {
+      return apiFetch('/auth/account', {
+        method: 'DELETE'
+      });
     }
   },
 
@@ -171,6 +176,12 @@ export const api = {
         throw err;
       }
     },
+    update(id, mealData) {
+      return apiFetch(`/meals/${id}`, {
+        method: 'PUT',
+        body: JSON.stringify(mealData)
+      });
+    },
     delete(id) {
       return apiFetch(`/meals/${id}`, {
         method: 'DELETE'
@@ -210,6 +221,12 @@ export const api = {
         throw err;
       }
     },
+    update(id, data) {
+      return apiFetch(`/hydration/${id}`, {
+        method: 'PUT',
+        body: JSON.stringify(data)
+      });
+    },
     delete(id) {
       return apiFetch(`/hydration/${id}`, {
         method: 'DELETE'
@@ -231,6 +248,17 @@ export const api = {
       return apiFetch('/fasting/end', {
         method: 'POST'
       });
+    },
+    update(id, data) {
+      return apiFetch(`/fasting/${id}`, {
+        method: 'PUT',
+        body: JSON.stringify(data)
+      });
+    },
+    delete(id) {
+      return apiFetch(`/fasting/${id}`, {
+        method: 'DELETE'
+      });
     }
   },
 
@@ -243,6 +271,17 @@ export const api = {
       return apiFetch('/recipes', {
         method: 'POST',
         body: JSON.stringify(data)
+      });
+    },
+    update(id, data) {
+      return apiFetch(`/recipes/${id}`, {
+        method: 'PUT',
+        body: JSON.stringify(data)
+      });
+    },
+    delete(id) {
+      return apiFetch(`/recipes/${id}`, {
+        method: 'DELETE'
       });
     },
     calculate(ingredients) {

@@ -195,3 +195,18 @@ CREATE TABLE IF NOT EXISTS user_settings (
   created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
   updated_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
 );
+
+-- Indexes for query performance
+CREATE INDEX IF NOT EXISTS idx_dietary_preferences_user_id ON dietary_preferences(user_id);
+CREATE INDEX IF NOT EXISTS idx_allergens_user_id ON allergens(user_id);
+CREATE INDEX IF NOT EXISTS idx_food_items_barcode ON food_items(barcode);
+CREATE INDEX IF NOT EXISTS idx_food_items_category ON food_items(category);
+CREATE INDEX IF NOT EXISTS idx_meals_user_date ON meals(user_id, meal_date);
+CREATE INDEX IF NOT EXISTS idx_meal_items_meal_id ON meal_items(meal_id);
+CREATE INDEX IF NOT EXISTS idx_nutrition_records_user_date ON nutrition_records(user_id, record_date);
+CREATE INDEX IF NOT EXISTS idx_hydration_records_user_date ON hydration_records(user_id, record_date);
+CREATE INDEX IF NOT EXISTS idx_fasting_sessions_user_status ON fasting_sessions(user_id, status);
+CREATE INDEX IF NOT EXISTS idx_recipes_user_public ON recipes(user_id, is_public);
+CREATE INDEX IF NOT EXISTS idx_recipe_ingredients_recipe_id ON recipe_ingredients(recipe_id);
+CREATE INDEX IF NOT EXISTS idx_saved_recipes_user_id ON saved_recipes(user_id);
+CREATE INDEX IF NOT EXISTS idx_weight_records_user_date ON weight_records(user_id, record_date);
