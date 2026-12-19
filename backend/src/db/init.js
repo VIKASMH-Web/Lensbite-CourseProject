@@ -201,6 +201,25 @@ CREATE TABLE IF NOT EXISTS user_settings (
   created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
   updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
 );
+
+CREATE TABLE IF NOT EXISTS food_scans (
+  id TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  meal_name TEXT NOT NULL,
+  detected_foods TEXT NOT NULL,
+  cuisine TEXT,
+  total_grams REAL DEFAULT 0,
+  total_calories REAL DEFAULT 0,
+  total_protein_g REAL DEFAULT 0,
+  total_carbs_g REAL DEFAULT 0,
+  total_fat_g REAL DEFAULT 0,
+  total_fiber_g REAL DEFAULT 0,
+  provider TEXT,
+  model TEXT,
+  items_json TEXT NOT NULL,
+  saved_meal_id TEXT REFERENCES meals(id) ON DELETE SET NULL,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
 `;
 
 let initPromise = null;

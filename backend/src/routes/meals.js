@@ -128,7 +128,7 @@ router.get('/', authenticateToken, async (req, res) => {
 // Create meal
 router.post('/', authenticateToken, async (req, res) => {
   try {
-    const { meal_type, meal_date, notes, image_url, source, items } = req.body;
+    const { meal_type, meal_date, notes, image_url, source, items, scan_id } = req.body;
     if (!meal_type || !meal_date) {
       return res.status(400).json({ error: 'meal_type and meal_date are required' });
     }
@@ -152,6 +152,13 @@ router.post('/', authenticateToken, async (req, res) => {
 
     if (Array.isArray(items)) {
       await insertMealItems(db, mealId, items);
+    }
+
+    if (scan_id) {
+      await db.run(
+        'UPDATE food_scans SET saved_meal_id = $mid WHERE id = $sid AND user_id = $uid',
+        { $mid: mealId, $sid: scan_id, $uid: req.user.id }
+      ).catch(() => {});
     }
 
     await updateDailyAggregate(db, req.user.id, meal_date);

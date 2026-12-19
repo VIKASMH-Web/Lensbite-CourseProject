@@ -139,6 +139,26 @@ router.post('/barcode', authenticateToken, async (req, res) => {
   }
 });
 
+// Recent AI Food Scanner history for current user
+router.get('/scans', authenticateToken, async (req, res) => {
+  try {
+    const db = await getDb();
+    const rows = await db.query(
+      `SELECT id, meal_name, detected_foods, cuisine, total_grams, total_calories,
+              total_protein_g, total_carbs_g, total_fat_g, total_fiber_g,
+              provider, model, saved_meal_id, created_at
+       FROM food_scans
+       WHERE user_id = $uid
+       ORDER BY created_at DESC
+       LIMIT 30`,
+      { $uid: req.user.id }
+    );
+    res.json(rows);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
 // Check Vision AI readiness (never exposes API keys)
 router.get('/scan-status', authenticateToken, (req, res) => {
   const providers = getConfiguredVisionProviders().map((p) => p.name);
@@ -171,9 +191,46 @@ router.post('/scan', authenticateToken, handleImageUpload, async (req, res) => {
     });
 
     const enriched = await enrichDetectedFoodsNutrition(visionResult);
+    const scanId = uuidv4();
+    const detectedFoodsList = enriched.items.map((item) => item.name).join(', ');
+
+    try {
+      const db = await getDb();
+      await db.run(
+        `INSERT INTO food_scans (
+           id, user_id, meal_name, detected_foods, cuisine,
+           total_grams, total_calories, total_protein_g, total_carbs_g, total_fat_g, total_fiber_g,
+           provider, model, items_json
+         )
+         VALUES (
+           $id, $uid, $mealName, $detectedFoods, $cuisine,
+           $grams, $cals, $prot, $carbs, $fat, $fiber,
+           $provider, $model, $itemsJson
+         )`,
+        {
+          $id: scanId,
+          $uid: req.user.id,
+          $mealName: enriched.meal.name,
+          $detectedFoods: detectedFoodsList,
+          $cuisine: enriched.cuisine || 'Indian / General',
+          $grams: enriched.meal.total_grams,
+          $cals: enriched.meal.calories,
+          $prot: enriched.meal.protein_g,
+          $carbs: enriched.meal.carbs_g,
+          $fat: enriched.meal.fat_g,
+          $fiber: enriched.meal.fiber_g,
+          $provider: enriched.provider,
+          $model: enriched.model,
+          $itemsJson: JSON.stringify(enriched.items),
+        }
+      );
+    } catch (logErr) {
+      console.error('Failed to record scan in food_scans:', logErr.message);
+    }
 
     res.json({
       success: true,
+      scan_id: scanId,
       mode: `LensBite Vision AI (${enriched.provider} · ${enriched.model})`,
       provider: enriched.provider,
       model: enriched.model,

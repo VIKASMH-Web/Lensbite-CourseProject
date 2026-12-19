@@ -322,6 +322,7 @@ export default function FoodScannerView({ onMealLogged }) {
         notes: `${scanResult.meal.name} (${mealTotals.total_grams}g est.)`,
         image_url: persistentImageUrl,
         source: 'scan',
+        scan_id: scanResult.scan_id || null,
         items,
       });
 
