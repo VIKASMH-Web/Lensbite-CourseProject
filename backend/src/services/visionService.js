@@ -17,7 +17,7 @@ const ALLOWED_MIME_TYPES = new Set([
 ]);
 
 export const MAX_IMAGE_BYTES = 10 * 1024 * 1024;
-const PROVIDER_TIMEOUT_MS = 28000;
+const PROVIDER_TIMEOUT_MS = 18000;
 
 export class VisionServiceError extends Error {
   constructor(message, { status = 500, code = 'VISION_ERROR', details = null } = {}) {
@@ -112,7 +112,7 @@ Carefully examine the ACTUAL uploaded image.${hintLine}
 
 Rules:
 1. First decide whether the image genuinely shows edible food or beverages (or packaged food with visible food/packaging). If it shows a person, landscape, document, blank wall, screenshot without food, electronics, pet, or random object, set "is_food": false and explain briefly in "non_food_reason". Do NOT invent food items for non-food photos.
-2. Identify EVERY distinct food item visible on the plate, banana leaf, bowl, tiffin, or wrapper separately (for example: "Masala Dosa", "Sambar", "Coconut Chutney" or "Roti", "Dal Tadka", "Basmati Rice", "Paneer Butter Masala"). Never collapse a multi-dish thali or combo plate into one vague name if individual dishes are visible.
+2. Identify EVERY distinct served food dish visible on the plate, banana leaf, bowl, tiffin, or wrapper separately (for example: "Masala Dosa", "Sambar", "Coconut Chutney" or "Roti", "Dal Tadka", "Basmati Rice", "Paneer Butter Masala"). Never collapse a multi-dish thali or combo plate into one vague name. However, keep a single stuffed/filled dish intact as one item (for instance, call a Masala Dosa "Masala Dosa" rather than splitting the crepe and potato filling; similarly keep "Aloo Paratha" or "Samosa" as one dish).
 3. Use clear, authentic dish names (prefer canonical regional names when appropriate: Masala Dosa, Plain Dosa, Rava Dosa, Mysore Masala Dosa, Idli, Medu Vada, Uttapam, Upma, Pongal, Bisi Bele Bath, Lemon Rice, Curd Rice, Sambar, Rasam, Akki Rotti, Ragi Mudde, Jolada Rotti, Ennegayi, Soppu Saaru, Roti, Chapati, Naan, Aloo Paratha, Dal Tadka, Dal Makhani, Rajma Chawal, Chole Bhature, Paneer Butter Masala, Palak Paneer, Vegetable Pulao, Biryani, Khichdi, Samosa, Pakora, Dhokla, Pav Bhaji, Pani Puri, Vada Pav, Jalebi, Gulab Jamun, Kheer, Laddu, Mysore Pak, Coconut Chutney, etc., or accurate international dish names).
 4. Estimate a realistic visible serving weight in grams ("estimated_grams") and a human-readable portion description ("portion_description", e.g., "1 medium dosa (~180g)" or "1 katori (~150g)"). Account for visible oil/ghee sheen, coconut/cashew gravy richness, frying vs steaming, and plate proportions.
 5. Also provide "fallback_per_100g" nutritional estimates (calories, protein_g, carbs_g, fat_g, fiber_g per 100g of the prepared dish) in case the dish is uncommon and not in the local reference dataset.
@@ -256,8 +256,10 @@ export function normalizeVisionAnalysis(parsed, { provider, model }) {
 async function callGeminiVision({ base64Data, mimeType, prompt, apiKey }) {
   const models = [
     process.env.GEMINI_VISION_MODEL,
-    'gemini-2.5-flash',
-    'gemini-2.0-flash',
+    'gemini-3.5-flash-lite',
+    'gemini-3.5-flash',
+    'gemini-3.1-flash-lite',
+    'gemini-3.8-flash',
   ].filter(Boolean);
 
   let lastError = null;
@@ -283,7 +285,7 @@ async function callGeminiVision({ base64Data, mimeType, prompt, apiKey }) {
       ],
       generationConfig: {
         temperature: 0.15,
-        maxOutputTokens: 1800,
+        maxOutputTokens: 2000,
         responseMimeType: 'application/json',
       },
     };
@@ -304,15 +306,16 @@ async function callGeminiVision({ base64Data, mimeType, prompt, apiKey }) {
           status: response.status === 429 ? 429 : 502,
           code: response.status === 429 ? 'AI_RATE_LIMITED' : 'AI_PROVIDER_ERROR',
         });
-        if (response.status === 404 || response.status === 400) {
-          continue; // try next model if model id is unsupported
+        if ([400, 404, 429, 503].includes(response.status)) {
+          continue; // try next model on deprecation, overload, or rate limit
         }
         throw lastError;
       }
 
       const candidateText =
         payload?.candidates?.[0]?.content?.parts
-          ?.map((p) => p.text || '')
+          ?.filter((p) => p && p.thought !== true && typeof p.text === 'string')
+          ?.map((p) => p.text)
           .join('\n') || '';
 
       if (!candidateText.trim()) {
@@ -333,10 +336,11 @@ async function callGeminiVision({ base64Data, mimeType, prompt, apiKey }) {
         throw err;
       }
       if (err?.name === 'TimeoutError' || err?.name === 'AbortError') {
-        throw new VisionServiceError('Vision AI request timed out. Please try again.', {
+        lastError = new VisionServiceError('Vision AI request timed out. Please try again.', {
           status: 504,
           code: 'AI_TIMEOUT',
         });
+        continue;
       }
       lastError = new VisionServiceError('Unable to reach Gemini Vision API.', {
         status: 502,
