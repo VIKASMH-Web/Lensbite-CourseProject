@@ -1,0 +1,18 @@
+{
+  "files.watcherExclude": {
+    "**/.git/objects/**": true,
+    "**/.git/subtree-cache/**": true,
+    "**/node_modules/**": true,
+    "**/node_modules.nosync/**": true,
+    "**/frontend/public/assets/sequences/**": true,
+    "**/frontend/public/vendor/**": true,
+    "**/frontend/dist/**": true
+  },
+  "search.exclude": {
+    "**/node_modules": true,
+    "**/node_modules.nosync": true,
+    "**/frontend/public/assets/sequences": true,
+    "**/frontend/public/vendor": true,
+    "**/frontend/dist": true
+  }
+}

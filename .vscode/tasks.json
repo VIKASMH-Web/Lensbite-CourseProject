@@ -1,0 +1,121 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Start LensBite (Frontend + Backend)",
+      "dependsOn": [
+        "LensBite: Backend Server",
+        "LensBite: Frontend Dev Server",
+        "LensBite: Open Browser"
+      ],
+      "dependsOrder": "parallel",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "LensBite: Backend Server",
+      "type": "shell",
+      "command": "pids=$(lsof -nP -tiTCP:5050 -sTCP:LISTEN 2>/dev/null || true); [ -n \"$pids\" ] && kill $pids 2>/dev/null && sleep 0.3 || true; exec node src/server.js",
+      "options": {
+        "cwd": "${workspaceFolder}/backend"
+      },
+      "isBackground": true,
+      "problemMatcher": [
+        {
+          "pattern": [
+            {
+              "regexp": "^(dummy)$",
+              "file": 1,
+              "location": 1,
+              "message": 1
+            }
+          ],
+          "background": {
+            "activeOnStart": true,
+            "beginsPattern": ".*",
+            "endsPattern": "Server running on http://localhost:5050"
+          }
+        }
+      ],
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": false,
+        "panel": "dedicated",
+        "group": "lensbite",
+        "showReuseMessage": false,
+        "clear": true
+      }
+    },
+    {
+      "label": "LensBite: Frontend Dev Server",
+      "type": "shell",
+      "command": "pids=$(lsof -nP -tiTCP:3000 -sTCP:LISTEN 2>/dev/null || true); [ -n \"$pids\" ] && kill $pids 2>/dev/null && sleep 0.3 || true; if [ -x ./node_modules/.bin/vite ]; then exec ./node_modules/.bin/vite --port 3000 --host; else exec npm run dev -- --port 3000 --host; fi",
+      "options": {
+        "cwd": "${workspaceFolder}/frontend"
+      },
+      "isBackground": true,
+      "problemMatcher": [
+        {
+          "pattern": [
+            {
+              "regexp": "^(dummy)$",
+              "file": 1,
+              "location": 1,
+              "message": 1
+            }
+          ],
+          "background": {
+            "activeOnStart": true,
+            "beginsPattern": "VITE v",
+            "endsPattern": "Local:\\s+http://localhost:3000"
+          }
+        }
+      ],
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": false,
+        "panel": "dedicated",
+        "group": "lensbite",
+        "showReuseMessage": false,
+        "clear": true
+      }
+    },
+    {
+      "label": "LensBite: Open Browser",
+      "type": "shell",
+      "command": "for i in $(seq 1 40); do curl -sf http://localhost:3000/ >/dev/null 2>&1 && break; sleep 0.25; done; open http://localhost:3000/",
+      "presentation": {
+        "echo": false,
+        "reveal": "never",
+        "panel": "shared",
+        "close": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "LensBite: Stop Servers (Ports 3000 & 5050)",
+      "type": "shell",
+      "command": "pids=$(lsof -nP -tiTCP:3000,5050 -sTCP:LISTEN 2>/dev/null || true); [ -n \"$pids\" ] && kill $pids 2>/dev/null || true",
+      "presentation": {
+        "reveal": "silent",
+        "close": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "LensBite: Install Dependencies",
+      "type": "shell",
+      "command": "cd \"${workspaceFolder}/backend\" && npm install && cd \"${workspaceFolder}/frontend\" && npm install",
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      },
+      "problemMatcher": []
+    }
+  ]
+}
