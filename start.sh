@@ -17,12 +17,12 @@ fi
 # Clean up any iCloud conflict folders
 rm -rf "$SCRIPT_DIR/backend/node_modules 2" "$SCRIPT_DIR/frontend/node_modules 2" 2>/dev/null || true
 
-# On macOS iCloud Desktop, materialize any evicted (+dataless) source/asset files upfront
+# On macOS iCloud Desktop, materialize any evicted (+dataless) project files upfront
 if [ "$(uname -s)" = "Darwin" ] && command -v brctl >/dev/null 2>&1; then
-  evicted_count="$(find "$SCRIPT_DIR/backend/src" "$SCRIPT_DIR/frontend/src" -flags +dataless 2>/dev/null | wc -l | tr -d ' ')"
+  evicted_count="$(find "$SCRIPT_DIR/backend" "$SCRIPT_DIR/frontend" -not -path '*/node_modules*' -not -path '*/dist*' -flags +dataless 2>/dev/null | wc -l | tr -d ' ')"
   if [ "$evicted_count" -gt 0 ]; then
-    echo "Downloading $evicted_count iCloud-evicted source file(s)..."
-    find "$SCRIPT_DIR/backend/src" "$SCRIPT_DIR/frontend/src" -flags +dataless -print0 2>/dev/null | xargs -0 -n 20 brctl download 2>/dev/null || true
+    echo "Downloading $evicted_count iCloud-evicted project file(s)..."
+    find "$SCRIPT_DIR/backend" "$SCRIPT_DIR/frontend" -not -path '*/node_modules*' -not -path '*/dist*' -flags +dataless -print0 2>/dev/null | xargs -0 -n 20 brctl download 2>/dev/null || true
   fi
 fi
 
